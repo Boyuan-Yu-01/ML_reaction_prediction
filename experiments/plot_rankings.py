@@ -114,7 +114,7 @@ def draw(epoch, models, out):
     axes = fig.subplots(nrows, 2, squeeze=False, width_ratios=[2.2, 1])
     fig.subplots_adjust(left=.068, right=.974, top=1-1.55/height, bottom=.76/height,
                         hspace=.39, wspace=.17)
-    fig.text(.019, 1-.43/height, f"Ethylene reaction rankings at {epoch} epochs",
+    fig.text(.019, 1-.43/height, f"Ethylene reaction rankings at {epoch:,} epochs",
              va="center", fontsize=20, weight="bold")
     first = next(iter(models.values()))
     total = len(first[0])
@@ -132,6 +132,11 @@ def draw(epoch, models, out):
     for col, limit in enumerate((ZOOM, total)):
         bounds = (min(data[1][limit-1] for data in models.values()),
                   max(data[1][0] for data in models.values()))
+        if col:
+            # Leave room for the inset above the descending scores in both panels.
+            highest_under_table = max(data[1][int(.19 * limit)] for data in models.values())
+            top = bounds[0] + (highest_under_table - bounds[0]) / .68
+            bounds = (bounds[0], max(bounds[1], top))
         for row, (method, data) in enumerate(models.items()):
             ax = axes[row, col]
             scatter(ax, data, limit, bounds, col == 0, f"{method}-{limit}", tips)
@@ -168,4 +173,5 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parent
     plot_rankings(root / "100_epochs/test/results", (100,))
     plot_rankings(root / "500_epochs/test/results", (242, 500))
+    plot_rankings(root / "2000_epochs/test/results", (2000,))
 

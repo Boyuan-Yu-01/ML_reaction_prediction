@@ -1,8 +1,8 @@
 # Training the reaction networks
 
-Run `python run.py` from [100_epochs/](100_epochs/) or [500_epochs/](500_epochs/) in the project Python environment. The default `"stage": "train"` prepares the source data, trains Models I and II from scratch and saves their checkpoints. Training ends before target preparation, ranking or testing.
+Run `python run.py` from [100_epochs/](100_epochs/), [500_epochs/](500_epochs/) or [2000_epochs/](2000_epochs/) in the project Python environment. The default `"stage": "train"` prepares the source data, trains Models I and II from scratch and saves their checkpoints. Training ends before target preparation, ranking or testing.
 
-Both experiments use LiDryer, FFCM1_22 and FFCM2_26, seed 42, five identical stratified folds and the original network sizes. Each fold runs for the full budget. The final fit starts with new weights and uses all source equations for the earliest epoch with the highest mean validation average precision.
+All experiments use LiDryer, FFCM1_22 and FFCM2_26, seed 42, five identical stratified folds and the original network sizes. Each fold runs for the full budget. The final fit starts with new weights and uses all source equations for the earliest epoch with the highest mean validation average precision.
 
 ## Saved networks
 
@@ -10,6 +10,7 @@ Both experiments use LiDryer, FFCM1_22 and FFCM2_26, seed 42, five identical str
 |---|---|---|
 | [100 epochs](100_epochs/run.py) | [Model I](100_epochs/outputs/model_I/checkpoints/final_model.pt) and [Model II](100_epochs/outputs/model_II/checkpoints/final_model.pt) | Both selected 100 epochs |
 | [500 epochs](500_epochs/run.py) | [Model I](500_epochs/outputs/model_I/checkpoints/final_model.pt) and [Model II](500_epochs/outputs/model_II/checkpoints/final_model.pt) | [Model I](500_epochs/fixed_epochs/model_I/checkpoints/final_model.pt) and [Model II](500_epochs/fixed_epochs/model_II/checkpoints/final_model.pt) |
+| [2,000 epochs](2000_epochs/run.py) | [Model I, 242 epochs](2000_epochs/outputs/model_I/checkpoints/final_model.pt) and [Model II, 726 epochs](2000_epochs/outputs/model_II/checkpoints/final_model.pt) | [Model I](2000_epochs/fixed_epochs/model_I/checkpoints/final_model.pt) and [Model II](2000_epochs/fixed_epochs/model_II/checkpoints/final_model.pt) |
 
 Each checkpoint contains the molecular GNN, molecular MLP, reaction MLP and the architecture needed to restore them. In each experiment folder, the files are organized as follows.
 
@@ -19,7 +20,7 @@ Each checkpoint contains the molecular GNN, molecular MLP, reaction MLP and the 
 
 ## Scoring Ethylene_30
 
-Run `python run.py` inside [100_epochs/test/](100_epochs/test/run.py) or [500_epochs/test/](500_epochs/test/run.py) to evaluate the saved final models. The parent directories contain the training scripts. Each test script writes to its own `results/` folder.
+Run `python run.py` inside [100_epochs/test/](100_epochs/test/run.py), [500_epochs/test/](500_epochs/test/run.py) or [2000_epochs/test/](2000_epochs/test/run.py) to evaluate the saved final models. The parent directories contain the training scripts. Each test script writes to its own `results/` folder.
 
 [score_ethylene.py](score_ethylene.py) enumerates the 7,275 balanced candidates and calls [rank_target](../codebase/src/pipeline.py) with each final checkpoint. For reactants R and products P, the [reaction network](../codebase/src/models/ranker.py) computes the raw score as
 
@@ -39,7 +40,9 @@ Run `python plot_rankings.py` from `experiments/` to redraw the PNG and SVG figu
 
 Each dot represents one equation. Red marks a listing in any training mechanism, including equations also in Ethylene_30. Green marks a listing in Ethylene_30 alone. Grey marks equations unlisted in all four mechanisms. Dashed lines mark ranks 100, 200 and 500. The table counts each group up to and including those ranks.
 
-The plots show the first 600 ranks and the full ranking. Both models have final fits at 100 and 500 epochs. Only Model I has a 242-epoch fit. Model II's validation-selected fit used 452 epochs.
+The plots show the first 600 ranks and the full ranking. Both models have final fits at 100, 500 and 2,000 epochs. With 500 epochs available, validation selected 242 epochs for Model I and 452 for Model II. With 2,000 available, it selected 242 and 726, respectively.
+
+Run `python compare_models.py` from `experiments/` after scoring all three experiments. The [comparison figure](comparison/model_comparison.png), [vector version](comparison/model_comparison.svg) and [recall table](comparison/recall_comparison.csv) compare only fits of equal length. The [2,000-epoch workbook](2000_epochs/test/results/Ethylene_30_rankings_2000_epochs.xlsx) also includes the two validation-selected fits on separate sheets.
 
 ## Controls
 

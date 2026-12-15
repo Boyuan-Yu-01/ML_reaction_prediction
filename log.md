@@ -361,10 +361,35 @@ Click a plot to open its vector version.
 
 #### 242 epochs, Model I
 
-Five-fold cross-validation selected 242 epochs for Model I and 452 for Model II. Only Model I has a final fit at 242 epochs.
+In the 500-epoch experiment, five-fold cross-validation selected 242 epochs for Model I and 452 for Model II. Only Model I has a final fit at 242 epochs.
 
 [![Reaction scores by rank for Model I after 242 epochs](experiments/500_epochs/test/results/figures/reaction_scores_242.png)](experiments/500_epochs/test/results/figures/reaction_scores_242.svg)
 
 #### 500 epochs, Models I and II
 
 [![Reaction scores by rank for Models I and II after exactly 500 epochs](experiments/500_epochs/test/results/figures/reaction_scores_500.png)](experiments/500_epochs/test/results/figures/reaction_scores_500.svg)
+
+#### 2,000 epochs, Models I and II
+
+Both models trained from scratch with seed 42 and the same source data, folds and architecture as before. The [ranking workbook](experiments/2000_epochs/test/results/Ethylene_30_rankings_2000_epochs.xlsx) shows the two exact 2,000-epoch fits first. The other sheets show the fits selected by five-fold cross-validation at 242 epochs for Model I and 726 for Model II.
+
+[![Reaction scores by rank for Models I and II after exactly 2,000 epochs](experiments/2000_epochs/test/results/figures/reaction_scores_2000.png)](experiments/2000_epochs/test/results/figures/reaction_scores_2000.svg)
+
+| Model at 2,000 epochs | Reference | Recall@100 | Recall@200 | Recall@500 | Recall@1,000 |
+|---|---|---:|---:|---:|---:|
+| I | All 217 | 30.0% | 61.8% | 90.3% | 94.9% |
+| II | All 217 | 35.0% | 71.0% | 88.0% | 94.0% |
+| I | Ethylene-only 85 | 18.8% | 42.4% | 75.3% | 87.1% |
+| II | Ethylene-only 85 | 29.4% | 43.5% | 69.4% | 84.7% |
+
+### Model I vs. Model II at equal training lengths
+
+Both models rank all 7,275 candidates. At each cutoff $n$, the curves show the fraction of reference reactions in the top $n$. The tables give the corresponding counts. The right column counts only the 85 reactions absent from the three training mechanisms, keeping every candidate at its original rank.
+
+[![Model I and Model II recall for all ethylene reactions and ethylene-only reactions after 100, 500 and 2,000 epochs](experiments/comparison/model_comparison.png)](experiments/comparison/model_comparison.svg)
+
+After **500 epochs**, Model II recovered **80** ethylene reactions in its top 100 and Model I recovered **72**. Model II recovered 12 more reactions shared with training (65 vs. 53) and four fewer ethylene-only reactions (15 vs. 19). At the top 200, Model II led on both measures, including 30 ethylene-only reactions to Model I’s 27.
+
+After **2,000 epochs**, Model II recovered **76** ethylene reactions in its top 100, including **25** ethylene-only reactions. Model I recovered **65** and **16**, respectively. By rank 500, Model I led on the ethylene-only subset with 64 hits to Model II’s 59. These results are for seed 42.
+
+Run [`python compare_models.py`](experiments/compare_models.py) from `experiments/` to regenerate the figure and [comparison table](experiments/comparison/recall_comparison.csv) from the saved rankings.

@@ -1,0 +1,34 @@
+{
+  "method": "II",
+  "architecture": {
+    "method": "II",
+    "hidden": 32,
+    "layers": 3,
+    "embedding": 32,
+    "molecular_hidden": [
+      32
+    ],
+    "reaction_hidden": [
+      64,
+      32
+    ]
+  },
+  "max_reactants": 2,
+  "max_products": 3,
+  "sources": [
+    "LiDryer",
+    "FFCM1_22",
+    "FFCM2_26"
+  ],
+  "training_fingerprint": "a683e58559f998ff29757b5472caec9746e32c086e2477c13c2c67abc0986be5",
+  "seed": 42,
+  "folds": 5,
+  "epochs": 2000,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "weight_decay": 1e-05,
+  "loss": "pairwise_logistic",
+  "torch_version": "2.14.0",
+  "fold": "final",
+  "selected_epoch": 726
+}
