@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="478" viewBox="0 0 820 478" role="img" aria-labelledby="heading description" font-family="Arial, Helvetica, sans-serif">
+<title id="heading">Model I · Shared molecular encoder</title>
+<desc id="description">Each layer uses single, double and triple bond channels. Pool the atoms and concatenate the molecular spin before the molecular MLP.</desc>
+<rect x="1" y="1" width="818" height="476" rx="14" fill="#FFFFFF" stroke="#DBE3EB" stroke-width="1.5"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 63H796" stroke="#DBE3EB" fill="none" stroke-width="1.2"/>
+<path d="M410 126 L410 144" stroke="#657F96" stroke-width="1.8"/>
+<path d="M158 144 L662 144" stroke="#657F96" stroke-width="1.8"/>
+<path d="M158 144 L158 154" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="158,160 162.7,151 153.3,151" fill="#657F96"/>
+<path d="M410 144 L410 154" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="410,160 414.7,151 405.3,151" fill="#657F96"/>
+<path d="M662 144 L662 154" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="662,160 666.7,151 657.3,151" fill="#657F96"/>
+<path d="M158 222 L158 248" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="158,254 162.7,245 153.3,245" fill="#657F96"/>
+<path d="M410 222 L410 236 L430 236 L430 343 L402 343" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="396,343 405,347.7 405,338.3" fill="#657F96"/>
+<path d="M410 236 L348 236 L348 248" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="348,254 352.7,245 343.3,245" fill="#657F96"/>
+<path d="M430 343 L430 407 L402 407" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="396,407 405,411.7 405,402.3" fill="#657F96"/>
+<path d="M220 302 L220 312" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="220,318 224.7,309 215.3,309" fill="#657F96"/>
+<path d="M220 366 L220 376" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="220,382 224.7,373 215.3,373" fill="#657F96"/>
+<path d="M220 430 L220 450 L456 450 L456 279 L468 279" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="474,279 465,274.3 465,283.7" fill="#657F96"/>
+<path d="M662 222 L662 239 L794 239 L794 343 L784 343" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="778,343 787,347.7 787,338.3" fill="#657F96"/>
+<path d="M626 302 L626 312" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="626,318 630.7,309 621.3,309" fill="#657F96"/>
+<path d="M626 366 L626 376" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="626,382 630.7,373 621.3,373" fill="#657F96"/>
+</g>
+<rect x="24" y="17" width="124" height="31" rx="7" fill="#E7F1FB" stroke="none" stroke-width="1.4"/>
+<text x="86" y="36.76" text-anchor="middle" font-size="14" font-weight="700" fill="#144E81">MODEL I   /   02</text>
+<text x="166" y="39.480000000000004" text-anchor="start" font-size="22" font-weight="700" fill="#152E46">Shared molecular encoder</text>
+<rect x="240.0" y="82" width="340" height="44" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="410" y="110.12" text-anchor="middle" font-size="18" font-weight="700" fill="#152E46">Molecular graph</text>
+<rect x="45.0" y="162" width="226" height="60" rx="10" fill="#EAF3FE" stroke="#7AA7D7" stroke-width="1.4"/>
+<text x="158" y="187.12" text-anchor="middle" font-size="18" font-weight="700" fill="#153F72">Atom features</text>
+<text x="158" y="209.44" text-anchor="middle" font-size="16" font-weight="400" fill="#264E79">[N, 8]</text>
+<rect x="297.0" y="162" width="226" height="60" rx="10" fill="#EAF3FE" stroke="#7AA7D7" stroke-width="1.4"/>
+<text x="410" y="187.12" text-anchor="middle" font-size="18" font-weight="700" fill="#153F72">Bond features</text>
+<text x="410" y="209.44" text-anchor="middle" font-size="16" font-weight="400" fill="#264E79">[3, N, N]</text>
+<rect x="549.0" y="162" width="226" height="60" rx="10" fill="#EAF3FE" stroke="#7AA7D7" stroke-width="1.4"/>
+<text x="662" y="187.12" text-anchor="middle" font-size="18" font-weight="700" fill="#153F72">Spin multiplicity</text>
+<text x="662" y="209.44" text-anchor="middle" font-size="16" font-weight="400" fill="#264E79">[3]</text>
+<rect x="46.0" y="256" width="348" height="46" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="220" y="284.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">Message passing 1    ·    [N, 32]</text>
+<rect x="46.0" y="320" width="348" height="46" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="220" y="348.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">Message passing 2    ·    [N, 32]</text>
+<rect x="46.0" y="384" width="348" height="46" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="220" y="412.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">Message passing 3    ·    [N, 32]</text>
+<rect x="476.0" y="256" width="300" height="46" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="626" y="284.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">Atom sum pooling    [32]</text>
+<rect x="476.0" y="320" width="300" height="46" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="626" y="348.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">Append spin    [35]</text>
+<rect x="476.0" y="384" width="300" height="66" rx="10" fill="#E5F6EF" stroke="#74BAA3" stroke-width="1.4"/>
+<text x="626" y="412.12" text-anchor="middle" font-size="18" font-weight="700" fill="#115641">Molecular embedding  [32]</text>
+<text x="626" y="434.44" text-anchor="middle" font-size="16" font-weight="400" fill="#245D4C">MLP   ·   35 → 32 → 32</text>
+</svg>

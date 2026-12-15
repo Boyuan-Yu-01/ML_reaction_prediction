@@ -1,0 +1,27 @@
+Mapping 9,080 equations on 1 rank(s)
+Five-fold validation up to 500 epochs, seed 42
+[Boyuans-MacBook-Air.local rank 0] Model I, fold 1
+[Boyuans-MacBook-Air.local rank 0] Model II, fold 1
+[Boyuans-MacBook-Air.local rank 0] Model I, fold 2
+[Boyuans-MacBook-Air.local rank 0] Model II, fold 2
+[Boyuans-MacBook-Air.local rank 0] Model I, fold 3
+[Boyuans-MacBook-Air.local rank 0] Model II, fold 3
+[Boyuans-MacBook-Air.local rank 0] Model I, fold 4
+[Boyuans-MacBook-Air.local rank 0] Model II, fold 4
+[Boyuans-MacBook-Air.local rank 0] Model I, fold 5
+[Boyuans-MacBook-Air.local rank 0] Model II, fold 5
+model_I: Refit for 242 epochs. Mean validation AP 0.658176. Final training loss 0.042871.
+model_II: Refit for 452 epochs. Mean validation AP 0.690165. Final training loss 0.015821.
+Additional full-data refits at exactly 500 epochs
+model_I: Refit for 500 epochs. Mean validation AP 0.635964. Final training loss 0.023543.
+model_II: Refit for 500 epochs. Mean validation AP 0.680204. Final training loss 0.013028.
+Evaluating outputs
+Model I full: Recall@217 = 115/217, AP = 0.5145
+Model I unseen: Recall@85 = 26/85, AP = 0.2107
+Model II full: Recall@217 = 140/217, AP = 0.6526
+Model II unseen: Recall@85 = 29/85, AP = 0.2497
+Evaluating fixed_epochs
+Model I full: Recall@217 = 127/217, AP = 0.6169
+Model I unseen: Recall@85 = 23/85, AP = 0.2696
+Model II full: Recall@217 = 148/217, AP = 0.6679
+Model II unseen: Recall@85 = 29/85, AP = 0.2608

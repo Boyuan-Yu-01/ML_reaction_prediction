@@ -1,0 +1,24 @@
+flowchart TD
+    A["Molecular graph"]
+    A --> B["Node features<br/>[N, 8]"]
+    A --> C["Bond features<br/>[3, N, N]"]
+    A --> D["Spin multiplicity<br/>[3]"]
+
+    B --> E["Message passing 1<br/>[N, 32]"]
+    C --> E
+    E --> F["Message passing 2<br/>[N, 32]"]
+    C --> F
+    F --> G["Message passing 3<br/>[N, 32]"]
+    C --> G
+
+    G --> H["Atomic sum pooling<br/>[32]"]
+    H --> I["Concatenation<br/>[35]"]
+    D --> I
+
+    I --> J["Molecular MLP<br/>35 → 32 → 32"]
+    J --> K["Molecular embedding<br/>[32]"]
+
+    style B fill:#dbeafe,stroke:#2563eb,color:#172554
+    style C fill:#dbeafe,stroke:#2563eb,color:#172554
+    style D fill:#dbeafe,stroke:#2563eb,color:#172554
+    style K fill:#dcfce7,stroke:#16a34a,color:#14532d

@@ -1,0 +1,20 @@
+flowchart TD
+    A["Ethylene_30 species pool<br/>29 reactive species"]
+    A --> B["Enumerate balanced equations<br/>7,275 candidates"]
+    B --> C["Remove training equations<br/>7,140 candidates"]
+
+    C --> D["Atom mapping"]
+    D --> E["Extract bond changes and site multiplicity"]
+    E --> F["Trained Model II"]
+
+    F --> G["Rank reaction scores"]
+    G --> H["Top K predictions"]
+
+    I["85 unseen reference reactions"] --> J["Evaluate Recall@K"]
+    H --> J
+
+    style D fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    style E fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    style F fill:#dbeafe,stroke:#2563eb,color:#172554
+    style H fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style J fill:#ffedd5,stroke:#ea580c,color:#7c2d12

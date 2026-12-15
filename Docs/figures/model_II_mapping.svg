@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="674" viewBox="0 0 820 674" role="img" aria-labelledby="heading description" font-family="Arial, Helvetica, sans-serif">
+<title id="heading">Model II · Extracting directional edit features</title>
+<desc id="description">Expand all molecules, preserve element identity in atom mapping, and group tied minimum edits into distinct edit patterns. Repeat after exchanging the two sides.</desc>
+<rect x="1" y="1" width="818" height="672" rx="14" fill="#FFFFFF" stroke="#DBE3EB" stroke-width="1.5"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 63H796" stroke="#DBE3EB" fill="none" stroke-width="1.2"/>
+<path d="M410 148 L410 166" stroke="#657F96" stroke-width="1.8"/>
+<path d="M218 166 L602 166" stroke="#657F96" stroke-width="1.8"/>
+<path d="M218 166 L218 176" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="218,182 222.7,173 213.3,173" fill="#657F96"/>
+<path d="M602 166 L602 176" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="602,182 606.7,173 597.3,173" fill="#657F96"/>
+<path d="M218 232 L218 250" stroke="#657F96" stroke-width="1.8"/>
+<path d="M602 232 L602 250" stroke="#657F96" stroke-width="1.8"/>
+<path d="M218 250 L602 250" stroke="#657F96" stroke-width="1.8"/>
+<path d="M410 250 L410 260" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="410,266 414.7,257 405.3,257" fill="#657F96"/>
+<path d="M410 328 L410 346" stroke="#B85B15" stroke-width="1.8"/>
+<polygon points="410,352 414.7,343 405.3,343" fill="#B85B15"/>
+<path d="M410 414 L410 434" stroke="#657F96" stroke-width="1.8"/>
+<path d="M153 434 L667 434" stroke="#657F96" stroke-width="1.8"/>
+<path d="M153 434 L153 446" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="153,452 157.7,443 148.3,443" fill="#657F96"/>
+<path d="M410 434 L410 446" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="410,452 414.7,443 405.3,443" fill="#657F96"/>
+<path d="M667 434 L667 446" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="667,452 671.7,443 662.3,443" fill="#657F96"/>
+<path d="M153 516 L153 533" stroke="#657F96" stroke-width="1.8"/>
+<path d="M410 516 L410 533" stroke="#657F96" stroke-width="1.8"/>
+<path d="M153 533 L410 533" stroke="#657F96" stroke-width="1.8"/>
+<path d="M282 533 L282 542" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="282,548 286.7,539 277.3,539" fill="#657F96"/>
+<path d="M667 516 L667 542" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="667,548 671.7,539 662.3,539" fill="#657F96"/>
+<path d="M282 597 L282 612.5" stroke="#657F96" stroke-width="1.8"/>
+<path d="M667 597 L667 612.5" stroke="#657F96" stroke-width="1.8"/>
+<path d="M282 612.5 L667 612.5" stroke="#657F96" stroke-width="1.8"/>
+<path d="M410 612.5 L410 620" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="410,626 414.7,617 405.3,617" fill="#657F96"/>
+</g>
+<rect x="24" y="17" width="124" height="31" rx="7" fill="#FFEFDA" stroke="none" stroke-width="1.4"/>
+<text x="86" y="36.76" text-anchor="middle" font-size="14" font-weight="700" fill="#8E4009">MODEL II   /   02</text>
+<text x="166" y="39.480000000000004" text-anchor="start" font-size="22" font-weight="700" fill="#152E46">Extracting directional edit features</text>
+<rect x="125.0" y="84" width="570" height="64" rx="10" fill="#EAF3FE" stroke="#7AA7D7" stroke-width="1.4"/>
+<text x="410" y="111.12" text-anchor="middle" font-size="18" font-weight="700" fill="#153F72">Expand the stoichiometric coefficients</text>
+<text x="410" y="133.44" text-anchor="middle" font-size="16" font-weight="400" fill="#264E79">Give each molecular copy its own atoms, including H</text>
+<rect x="36.0" y="184" width="364" height="48" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="218" y="213.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">Reactant bond-order matrix</text>
+<rect x="420.0" y="184" width="364" height="48" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="602" y="213.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">Product bond-order matrix</text>
+<rect x="135.0" y="268" width="550" height="60" rx="10" fill="#FFF0DF" stroke="#E4A066" stroke-width="1.4"/>
+<text x="410" y="293.12" text-anchor="middle" font-size="18" font-weight="700" fill="#863C0A">Match atoms of the same element</text>
+<text x="410" y="315.44" text-anchor="middle" font-size="16" font-weight="400" fill="#814316">Keep every map with minimum bond-order change</text>
+<rect x="135.0" y="354" width="550" height="60" rx="10" fill="#FFF0DF" stroke="#E4A066" stroke-width="1.4"/>
+<text x="410" y="379.12" text-anchor="middle" font-size="18" font-weight="700" fill="#863C0A">Merge identical edit lists</text>
+<text x="410" y="401.44" text-anchor="middle" font-size="16" font-weight="400" fill="#814316">Fix the input atom indices for this orientation</text>
+<rect x="37.0" y="454" width="232" height="62" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="153" y="479.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">Break or form</text>
+<text x="153" y="502.1" text-anchor="middle" font-size="15" font-weight="400" fill="#3F5367">One bond order is zero</text>
+<rect x="294.0" y="454" width="232" height="62" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="410" y="479.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">Decrease or increase</text>
+<text x="410" y="502.1" text-anchor="middle" font-size="15" font-weight="400" fill="#3F5367">Both orders are positive</text>
+<rect x="551.0" y="454" width="232" height="62" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="667" y="479.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">Count site choices</text>
+<text x="667" y="502.1" text-anchor="middle" font-size="15" font-weight="400" fill="#3F5367">m distinct edit lists</text>
+<rect x="37.0" y="550" width="490" height="47" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="282" y="579.28" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">Mean bond changes   ·   6 pairs × 4 types = 24</text>
+<rect x="551.0" y="550" width="232" height="47" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="667" y="579.28" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">log(1 + m)   [1]</text>
+<rect x="191.0" y="628" width="438" height="34" rx="10" fill="#E5F6EF" stroke="#74BAA3" stroke-width="1.4"/>
+<text x="410" y="650.78" text-anchor="middle" font-size="17" font-weight="700" fill="#115641">Directional edit vector   [25]</text>
+</svg>

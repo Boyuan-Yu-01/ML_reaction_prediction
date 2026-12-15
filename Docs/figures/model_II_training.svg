@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="556" viewBox="0 0 820 556" role="img" aria-labelledby="heading description" font-family="Arial, Helvetica, sans-serif">
+<title id="heading">Model II · Training the reaction ranker</title>
+<desc id="description">Construct the training union from 26 species. Only the fitting folds enter the gradient calculation. Rotate the validation fold and refit using the chosen epoch count.</desc>
+<rect x="1" y="1" width="818" height="554" rx="14" fill="#FFFFFF" stroke="#DBE3EB" stroke-width="1.5"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 63H796" stroke="#DBE3EB" fill="none" stroke-width="1.2"/>
+<path d="M410 146 L410 164" stroke="#657F96" stroke-width="1.8"/>
+<path d="M278 164 L665 164" stroke="#657F96" stroke-width="1.8"/>
+<path d="M278 164 L278 174" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="278,180 282.7,171 273.3,171" fill="#657F96"/>
+<path d="M665 164 L665 174" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="665,180 669.7,171 660.3,171" fill="#657F96"/>
+<path d="M278 228 L278 247" stroke="#657F96" stroke-width="1.8"/>
+<path d="M150 247 L404 247" stroke="#657F96" stroke-width="1.8"/>
+<path d="M150 247 L150 258" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="150,264 154.7,255 145.3,255" fill="#657F96"/>
+<path d="M404 247 L404 258" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="404,264 408.7,255 399.3,255" fill="#657F96"/>
+<path d="M665 228 L665 258" stroke="#B85B15" stroke-width="1.8"/>
+<polygon points="665,264 669.7,255 660.3,255" fill="#B85B15"/>
+<path d="M150 328 L150 346" stroke="#657F96" stroke-width="1.8"/>
+<path d="M404 328 L404 346" stroke="#657F96" stroke-width="1.8"/>
+<path d="M665 328 L665 346" stroke="#657F96" stroke-width="1.8"/>
+<path d="M150 346 L665 346" stroke="#657F96" stroke-width="1.8"/>
+<path d="M410 346 L410 356" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="410,362 414.7,353 405.3,353" fill="#657F96"/>
+<path d="M410 420 L410 436 L148 436 L148 450" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="148,456 152.7,447 143.3,447" fill="#657F96"/>
+<path d="M259 493 L290 493" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="296,493 287,488.3 287,497.7" fill="#657F96"/>
+<path d="M522 493 L553 493" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="559,493 550,488.3 550,497.7" fill="#657F96"/>
+<path d="M672 458 L672 392 L631 392" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="625,392 634,396.7 634,387.3" fill="#657F96"/>
+</g>
+<rect x="24" y="17" width="124" height="31" rx="7" fill="#FFEFDA" stroke="none" stroke-width="1.4"/>
+<text x="86" y="36.76" text-anchor="middle" font-size="14" font-weight="700" fill="#8E4009">MODEL II   /   04</text>
+<text x="166" y="39.480000000000004" text-anchor="start" font-size="22" font-weight="700" fill="#152E46">Training the reaction ranker</text>
+<rect x="87.0" y="82" width="646" height="64" rx="10" fill="#EAF3FE" stroke="#7AA7D7" stroke-width="1.4"/>
+<text x="410" y="109.12" text-anchor="middle" font-size="18" font-weight="700" fill="#153F72">26 reactive species   ·   4,312 balanced equations</text>
+<text x="410" y="131.44" text-anchor="middle" font-size="16" font-weight="400" fill="#264E79">LiDryer, FFCM1_22 and FFCM2_26   ·   up to 2 reactants and 3 products</text>
+<rect x="38.0" y="182" width="480" height="46" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="278" y="210.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">Match equations to the source mechanisms</text>
+<rect x="543.0" y="182" width="244" height="46" rx="10" fill="#FFF0DF" stroke="#E4A066" stroke-width="1.4"/>
+<text x="665" y="210.78" text-anchor="middle" font-size="17" font-weight="700" fill="#863C0A">Map all candidates</text>
+<rect x="38.0" y="266" width="224" height="62" rx="10" fill="#E5F6EF" stroke="#74BAA3" stroke-width="1.4"/>
+<text x="150" y="292.12" text-anchor="middle" font-size="18" font-weight="700" fill="#115641">169 positives</text>
+<text x="150" y="314.44" text-anchor="middle" font-size="16" font-weight="400" fill="#245D4C">Listed equations</text>
+<rect x="290.0" y="266" width="228" height="62" rx="10" fill="#FFF7DB" stroke="#DDBD66" stroke-width="1.4"/>
+<text x="404" y="292.12" text-anchor="middle" font-size="18" font-weight="700" fill="#72520D">4,143 unlabeled</text>
+<text x="404" y="314.44" text-anchor="middle" font-size="16" font-weight="400" fill="#614E1C">Other candidates</text>
+<rect x="543.0" y="266" width="244" height="62" rx="10" fill="#FFF0DF" stroke="#E4A066" stroke-width="1.4"/>
+<text x="665" y="292.12" text-anchor="middle" font-size="18" font-weight="700" fill="#863C0A">Cache edit features</text>
+<text x="665" y="314.44" text-anchor="middle" font-size="16" font-weight="400" fill="#814316">25 values per direction</text>
+<rect x="197.0" y="364" width="426" height="56" rx="10" fill="#EAF3FE" stroke="#7AA7D7" stroke-width="1.4"/>
+<text x="410" y="387.12" text-anchor="middle" font-size="18" font-weight="700" fill="#153F72">Model II   ·   score the fitting folds</text>
+<text x="410" y="409.44" text-anchor="middle" font-size="16" font-weight="400" fill="#264E79">One score per candidate equation</text>
+<rect x="37.0" y="458" width="222" height="70" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="148" y="487.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">Pairwise loss</text>
+<text x="148" y="510.44" text-anchor="middle" font-size="16" font-weight="400" fill="#3F5367">Listed vs. unlabeled</text>
+<rect x="298.0" y="458" width="224" height="70" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="410" y="487.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">Backpropagate</text>
+<text x="410" y="510.44" text-anchor="middle" font-size="16" font-weight="400" fill="#3F5367">Compute gradients</text>
+<rect x="561.0" y="458" width="222" height="70" rx="10" fill="#E5F6EF" stroke="#74BAA3" stroke-width="1.4"/>
+<text x="672" y="487.78" text-anchor="middle" font-size="17" font-weight="700" fill="#115641">Update weights</text>
+<text x="672" y="510.44" text-anchor="middle" font-size="16" font-weight="400" fill="#245D4C">GNN and scoring MLP</text>
+</svg>

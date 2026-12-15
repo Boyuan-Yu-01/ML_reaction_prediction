@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="425" viewBox="0 0 820 425" role="img" aria-labelledby="heading description" font-family="Arial, Helvetica, sans-serif">
+<title id="heading">Model I · Recovering held-out ethylene reactions</title>
+<desc id="description">Rank 7,140 candidate equations. Compare the highest 100 predictions with 85 unseen reference equations only after ranking.</desc>
+<rect x="1" y="1" width="818" height="423" rx="14" fill="#FFFFFF" stroke="#DBE3EB" stroke-width="1.5"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 63H796" stroke="#DBE3EB" fill="none" stroke-width="1.2"/>
+<path d="M254 140 L254 161" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="254,167 258.7,158 249.3,158" fill="#657F96"/>
+<path d="M254 227 L254 245" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="254,251 258.7,242 249.3,242" fill="#657F96"/>
+<path d="M254 315 L254 333" stroke="#657F96" stroke-width="1.8"/>
+<path d="M649 315 L649 333" stroke="#657F96" stroke-width="1.8"/>
+<path d="M254 333 L649 333" stroke="#657F96" stroke-width="1.8"/>
+<path d="M410 333 L410 343" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="410,349 414.7,340 405.3,340" fill="#657F96"/>
+</g>
+<rect x="24" y="17" width="124" height="31" rx="7" fill="#E7F1FB" stroke="none" stroke-width="1.4"/>
+<text x="86" y="36.76" text-anchor="middle" font-size="14" font-weight="700" fill="#144E81">MODEL I   /   04</text>
+<text x="166" y="39.480000000000004" text-anchor="start" font-size="22" font-weight="700" fill="#152E46">Recovering held-out ethylene reactions</text>
+<rect x="37.0" y="82" width="434" height="58" rx="10" fill="#EAF3FE" stroke="#7AA7D7" stroke-width="1.4"/>
+<text x="254" y="106.12" text-anchor="middle" font-size="18" font-weight="700" fill="#153F72">Ethylene_30   ·   29 reactive species</text>
+<text x="254" y="128.44" text-anchor="middle" font-size="16" font-weight="400" fill="#264E79">Enumerate 7,275 balanced equations</text>
+<rect x="37.0" y="169" width="434" height="58" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="254" y="193.12" text-anchor="middle" font-size="18" font-weight="700" fill="#152E46">Exclude 135 training equations</text>
+<text x="254" y="215.44" text-anchor="middle" font-size="16" font-weight="400" fill="#3F5367">7,140 candidates remain</text>
+<rect x="37.0" y="253" width="434" height="62" rx="10" fill="#E5F6EF" stroke="#74BAA3" stroke-width="1.4"/>
+<text x="254" y="279.12" text-anchor="middle" font-size="18" font-weight="700" fill="#115641">Trained Model I   ·   rank by score</text>
+<text x="254" y="301.44" text-anchor="middle" font-size="16" font-weight="400" fill="#245D4C">Keep the top 100 equations</text>
+<rect x="513.0" y="253" width="272" height="62" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="649" y="278.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">85 unseen equations</text>
+<text x="649" y="301.44" text-anchor="middle" font-size="16" font-weight="400" fill="#3F5367">217 target − 132 shared</text>
+<rect x="156.0" y="351" width="508" height="54" rx="10" fill="#173F5C" stroke="#173F5C" stroke-width="1.4"/>
+<text x="410" y="373.12" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">Recall@100</text>
+<text x="410" y="395.44" text-anchor="middle" font-size="16" font-weight="400" fill="#DEEFFA">Unseen equations recovered in the top 100  /  85</text>
+</svg>

@@ -1,0 +1,1063 @@
+# Molecular species reference for the four combustion mechanisms
+# Each X row follows the node_features order below. RMG atom numbers start at 1.
+schema_version: 1
+node_features:
+  - is_H
+  - is_O
+  - is_C
+  - formal_charge
+  - radical_electrons
+  - lone_pairs
+  - degree_over_4
+  - bond_order_sum_over_4
+edge_features: [single, double, triple]
+spin_features: [singlet, doublet, triplet]
+indexing: X[i] and symbols[i] refer to RMG atom i+1 in the normalized adjacency list. Edge indices start at 0. Each bond occurs in both directions.
+nitrogen: N2 is a collider with net_reactive=false. Its N symbols have [0,0,0] for is_H, is_O, is_C.
+
+species:
+
+  "H":
+    chemical_name: Hydrogen atom
+    mechanisms: [LiDryer, FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"H": 1}
+    InChI_representation:
+      ffcm2: "InChI=1S/H"
+    RMG_representation: |-
+      H
+      multiplicity 2
+      1 H u1 p0 c0
+    train_input_representation:
+      symbols: ["H"]
+      X:
+        - [1, 0, 0, 0, 1, 0, 0.0, 0.0]
+      edge_index:
+        - []
+        - []
+      edge_attr: []
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+  "H2":
+    chemical_name: Hydrogen
+    mechanisms: [LiDryer, FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"H": 2}
+    InChI_representation:
+      ffcm2: "InChI=1S/H2/h1H"
+    RMG_representation: |-
+      H2
+      multiplicity 1
+      1 H u0 p0 c0 {2,S}
+      2 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["H", "H"]
+      X:
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 1]
+        - [1, 0]
+      edge_attr: [[1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "O":
+    chemical_name: Oxygen atom
+    mechanisms: [LiDryer, FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"O": 1}
+    InChI_representation:
+      ffcm2: "InChI=1S/O"
+    RMG_representation: |-
+      O
+      multiplicity 3
+      1 O u2 p2 c0
+    train_input_representation:
+      symbols: ["O"]
+      X:
+        - [0, 1, 0, 0, 2, 2, 0.0, 0.0]
+      edge_index:
+        - []
+        - []
+      edge_attr: []
+      spin_multiplicity: 3
+      spin_one_hot: [0, 0, 1]
+
+  "O2":
+    chemical_name: Oxygen
+    mechanisms: [LiDryer, FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"O": 2}
+    InChI_representation:
+      ffcm2: "InChI=1S/O2/c1-2"
+    RMG_representation: |-
+      O2
+      multiplicity 3
+      1 O u1 p2 c0 {2,S}
+      2 O u1 p2 c0 {1,S}
+    train_input_representation:
+      symbols: ["O", "O"]
+      X:
+        - [0, 1, 0, 0, 1, 2, 0.25, 0.25]
+        - [0, 1, 0, 0, 1, 2, 0.25, 0.25]
+      edge_index:
+        - [0, 1]
+        - [1, 0]
+      edge_attr: [[1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 3
+      spin_one_hot: [0, 0, 1]
+
+  "OH":
+    chemical_name: Hydroxyl radical
+    mechanisms: [LiDryer, FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"H": 1, "O": 1}
+    InChI_representation:
+      ffcm2: "InChI=1S/HO/h1H"
+    RMG_representation: |-
+      OH
+      multiplicity 2
+      1 O u1 p2 c0 {2,S}
+      2 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["O", "H"]
+      X:
+        - [0, 1, 0, 0, 1, 2, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 1]
+        - [1, 0]
+      edge_attr: [[1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+  "H2O":
+    chemical_name: Water
+    mechanisms: [LiDryer, FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"H": 2, "O": 1}
+    InChI_representation:
+      ffcm2: "InChI=1S/H2O/h1H2"
+    RMG_representation: |-
+      H2O
+      multiplicity 1
+      1 O u0 p2 c0 {2,S} {3,S}
+      2 H u0 p0 c0 {1,S}
+      3 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["O", "H", "H"]
+      X:
+        - [0, 1, 0, 0, 0, 2, 0.5, 0.5]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 1, 2]
+        - [1, 2, 0, 0]
+      edge_attr: [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "HO2":
+    chemical_name: Hydroperoxy radical
+    mechanisms: [LiDryer, FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"H": 1, "O": 2}
+    InChI_representation:
+      ffcm2: "InChI=1S/HO2/c1-2/h1H"
+    RMG_representation: |-
+      HO2
+      multiplicity 2
+      1 O u0 p2 c0 {2,S} {3,S}
+      2 O u1 p2 c0 {1,S}
+      3 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["O", "O", "H"]
+      X:
+        - [0, 1, 0, 0, 0, 2, 0.5, 0.5]
+        - [0, 1, 0, 0, 1, 2, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 1, 2]
+        - [1, 2, 0, 0]
+      edge_attr: [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+  "H2O2":
+    chemical_name: Hydrogen peroxide
+    mechanisms: [LiDryer, FFCM1_22, FFCM2_26]
+    net_reactive: true
+    composition: {"H": 2, "O": 2}
+    InChI_representation:
+      ffcm2: "InChI=1S/H2O2/c1-2/h1-2H"
+    RMG_representation: |-
+      H2O2
+      multiplicity 1
+      1 O u0 p2 c0 {2,S} {3,S}
+      2 O u0 p2 c0 {1,S} {4,S}
+      3 H u0 p0 c0 {1,S}
+      4 H u0 p0 c0 {2,S}
+    train_input_representation:
+      symbols: ["O", "O", "H", "H"]
+      X:
+        - [0, 1, 0, 0, 0, 2, 0.5, 0.5]
+        - [0, 1, 0, 0, 0, 2, 0.5, 0.5]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 1, 1, 2, 3]
+        - [1, 2, 0, 3, 0, 1]
+      edge_attr: [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "N2":
+    chemical_name: Nitrogen
+    mechanisms: [LiDryer, FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: false
+    composition: {"N": 2}
+    InChI_representation:
+      ffcm2: "InChI=1S/N2/c1-2"
+    RMG_representation: |-
+      N2
+      multiplicity 1
+      1 N u0 p1 c0 {2,T}
+      2 N u0 p1 c0 {1,T}
+    train_input_representation:
+      symbols: ["N", "N"]
+      X:
+        - [0, 0, 0, 0, 0, 1, 0.25, 0.75]
+        - [0, 0, 0, 0, 0, 1, 0.25, 0.75]
+      edge_index:
+        - [0, 1]
+        - [1, 0]
+      edge_attr: [[0, 0, 1], [0, 0, 1]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "CH":
+    chemical_name: Methylidyne
+    mechanisms: [Ethylene_30]
+    net_reactive: true
+    composition: {"C": 1, "H": 1}
+    InChI_representation:
+      ffcm2: "InChI=1S/CH/h1H"
+    RMG_representation: |-
+      CH
+      multiplicity 2
+      1 C u1 p1 c0 {2,S}
+      2 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["C", "H"]
+      X:
+        - [0, 0, 1, 0, 1, 1, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 1]
+        - [1, 0]
+      edge_attr: [[1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+  "CH2":
+    chemical_name: Methylene radical triplet
+    mechanisms: [FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 1, "H": 2}
+    InChI_representation:
+      ffcm2: "InChI=1S/CH2/h1H2"
+    RMG_representation: |-
+      CH2
+      multiplicity 3
+      1 C u2 p0 c0 {2,S} {3,S}
+      2 H u0 p0 c0 {1,S}
+      3 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["C", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 2, 0, 0.5, 0.5]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 1, 2]
+        - [1, 2, 0, 0]
+      edge_attr: [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 3
+      spin_one_hot: [0, 0, 1]
+
+  "CH2(S)":
+    chemical_name: Methylene radical singlet
+    mechanisms: [FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 1, "H": 2}
+    InChI_representation:
+      ffcm2: "SINGLET_InChI=1S/CH2/h1H2"
+    RMG_representation: |-
+      CH2(S)
+      multiplicity 1
+      1 C u0 p1 c0 {2,S} {3,S}
+      2 H u0 p0 c0 {1,S}
+      3 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["C", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 1, 0.5, 0.5]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 1, 2]
+        - [1, 2, 0, 0]
+      edge_attr: [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "CH3":
+    chemical_name: Methyl radical
+    mechanisms: [FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 1, "H": 3}
+    InChI_representation:
+      ffcm2: "InChI=1S/CH3/h1H3"
+    RMG_representation: |-
+      CH3
+      multiplicity 2
+      1 C u1 p0 c0 {2,S} {3,S} {4,S}
+      2 H u0 p0 c0 {1,S}
+      3 H u0 p0 c0 {1,S}
+      4 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["C", "H", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 1, 0, 0.75, 0.75]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 0, 1, 2, 3]
+        - [1, 2, 3, 0, 0, 0]
+      edge_attr: [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+  "CH4":
+    chemical_name: Methane
+    mechanisms: [FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 1, "H": 4}
+    InChI_representation:
+      ffcm2: "InChI=1S/CH4/h1H4"
+    RMG_representation: |-
+      CH4
+      multiplicity 1
+      1 C u0 p0 c0 {2,S} {3,S} {4,S} {5,S}
+      2 H u0 p0 c0 {1,S}
+      3 H u0 p0 c0 {1,S}
+      4 H u0 p0 c0 {1,S}
+      5 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["C", "H", "H", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 1.0, 1.0]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 0, 0, 1, 2, 3, 4]
+        - [1, 2, 3, 4, 0, 0, 0, 0]
+      edge_attr: [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "CO":
+    chemical_name: Carbon monoxide
+    mechanisms: [FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 1, "O": 1}
+    InChI_representation:
+      ffcm2: "InChI=1S/CO/c1-2"
+    RMG_representation: |-
+      CO
+      multiplicity 1
+      1 C u0 p1 c-1 {2,T}
+      2 O u0 p1 c+1 {1,T}
+    train_input_representation:
+      symbols: ["C", "O"]
+      X:
+        - [0, 0, 1, -1, 0, 1, 0.25, 0.75]
+        - [0, 1, 0, 1, 0, 1, 0.25, 0.75]
+      edge_index:
+        - [0, 1]
+        - [1, 0]
+      edge_attr: [[0, 0, 1], [0, 0, 1]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "CO2":
+    chemical_name: Carbon dioxide
+    mechanisms: [FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 1, "O": 2}
+    InChI_representation:
+      ffcm2: "InChI=1S/CO2/c2-1-3"
+    RMG_representation: |-
+      CO2
+      multiplicity 1
+      1 C u0 p0 c0 {2,D} {3,D}
+      2 O u0 p2 c0 {1,D}
+      3 O u0 p2 c0 {1,D}
+    train_input_representation:
+      symbols: ["C", "O", "O"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 0.5, 1.0]
+        - [0, 1, 0, 0, 0, 2, 0.25, 0.5]
+        - [0, 1, 0, 0, 0, 2, 0.25, 0.5]
+      edge_index:
+        - [0, 0, 1, 2]
+        - [1, 2, 0, 0]
+      edge_attr: [[0, 1, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "HCO":
+    chemical_name: Formyl radical
+    mechanisms: [FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 1, "H": 1, "O": 1}
+    InChI_representation:
+      ffcm2: "InChI=1S/CHO/c1-2/h1H"
+    RMG_representation: |-
+      HCO
+      multiplicity 2
+      1 C u1 p0 c0 {2,D} {3,S}
+      2 O u0 p2 c0 {1,D}
+      3 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["C", "O", "H"]
+      X:
+        - [0, 0, 1, 0, 1, 0, 0.5, 0.75]
+        - [0, 1, 0, 0, 0, 2, 0.25, 0.5]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 1, 2]
+        - [1, 2, 0, 0]
+      edge_attr: [[0, 1, 0], [1, 0, 0], [0, 1, 0], [1, 0, 0]]
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+  "CH2O":
+    chemical_name: Formaldehyde
+    mechanisms: [FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 1, "H": 2, "O": 1}
+    InChI_representation:
+      ffcm2: "InChI=1S/CH2O/c1-2/h1H2"
+    RMG_representation: |-
+      CH2O
+      multiplicity 1
+      1 C u0 p0 c0 {2,D} {3,S} {4,S}
+      2 O u0 p2 c0 {1,D}
+      3 H u0 p0 c0 {1,S}
+      4 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["C", "O", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 0.75, 1.0]
+        - [0, 1, 0, 0, 0, 2, 0.25, 0.5]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 0, 1, 2, 3]
+        - [1, 2, 3, 0, 0, 0]
+      edge_attr: [[0, 1, 0], [1, 0, 0], [1, 0, 0], [0, 1, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "CH2OH":
+    chemical_name: Hydroxymethyl radical
+    mechanisms: [FFCM2_26]
+    net_reactive: true
+    composition: {"C": 1, "H": 3, "O": 1}
+    InChI_representation:
+      ffcm2: "InChI=1S/CH3O/c1-2/h2H,1H2"
+    RMG_representation: |-
+      CH2OH
+      multiplicity 2
+      1 C u1 p0 c0 {2,S} {3,S} {4,S}
+      2 O u0 p2 c0 {1,S} {5,S}
+      3 H u0 p0 c0 {1,S}
+      4 H u0 p0 c0 {1,S}
+      5 H u0 p0 c0 {2,S}
+    train_input_representation:
+      symbols: ["C", "O", "H", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 1, 0, 0.75, 0.75]
+        - [0, 1, 0, 0, 0, 2, 0.5, 0.5]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 0, 1, 1, 2, 3, 4]
+        - [1, 2, 3, 0, 4, 0, 0, 1]
+      edge_attr: [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+  "CH3O":
+    chemical_name: Methoxy radical
+    mechanisms: [FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 1, "H": 3, "O": 1}
+    InChI_representation:
+      ffcm2: "InChI=1S/CH3O/c1-2/h1H3"
+    RMG_representation: |-
+      CH3O
+      multiplicity 2
+      1 C u0 p0 c0 {2,S} {3,S} {4,S} {5,S}
+      2 O u1 p2 c0 {1,S}
+      3 H u0 p0 c0 {1,S}
+      4 H u0 p0 c0 {1,S}
+      5 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["C", "O", "H", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 1.0, 1.0]
+        - [0, 1, 0, 0, 1, 2, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 0, 0, 1, 2, 3, 4]
+        - [1, 2, 3, 4, 0, 0, 0, 0]
+      edge_attr: [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+  "C2H":
+    chemical_name: Ethynyl radical
+    mechanisms: [Ethylene_30]
+    net_reactive: true
+    composition: {"C": 2, "H": 1}
+    InChI_representation:
+      ffcm2: "InChI=1S/C2H/c1-2/h1H"
+    RMG_representation: |-
+      C2H
+      multiplicity 2
+      1 C u0 p0 c0 {2,T} {3,S}
+      2 C u1 p0 c0 {1,T}
+      3 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["C", "C", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 0.5, 1.0]
+        - [0, 0, 1, 0, 1, 0, 0.25, 0.75]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 1, 2]
+        - [1, 2, 0, 0]
+      edge_attr: [[0, 0, 1], [1, 0, 0], [0, 0, 1], [1, 0, 0]]
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+  "C2H2":
+    chemical_name: Acetylene
+    mechanisms: [FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 2, "H": 2}
+    InChI_representation:
+      ffcm2: "InChI=1S/C2H2/c1-2/h1-2H"
+    RMG_representation: |-
+      C2H2
+      multiplicity 1
+      1 C u0 p0 c0 {2,T} {3,S}
+      2 C u0 p0 c0 {1,T} {4,S}
+      3 H u0 p0 c0 {1,S}
+      4 H u0 p0 c0 {2,S}
+    train_input_representation:
+      symbols: ["C", "C", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 0.5, 1.0]
+        - [0, 0, 1, 0, 0, 0, 0.5, 1.0]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 1, 1, 2, 3]
+        - [1, 2, 0, 3, 0, 1]
+      edge_attr: [[0, 0, 1], [1, 0, 0], [0, 0, 1], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "C2H3":
+    chemical_name: Vinyl radical
+    mechanisms: [FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 2, "H": 3}
+    InChI_representation:
+      ffcm2: "InChI=1S/C2H3/c1-2/h1H,2H2"
+    RMG_representation: |-
+      C2H3
+      multiplicity 2
+      1 C u1 p0 c0 {2,D} {3,S}
+      2 C u0 p0 c0 {1,D} {4,S} {5,S}
+      3 H u0 p0 c0 {1,S}
+      4 H u0 p0 c0 {2,S}
+      5 H u0 p0 c0 {2,S}
+    train_input_representation:
+      symbols: ["C", "C", "H", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 1, 0, 0.5, 0.75]
+        - [0, 0, 1, 0, 0, 0, 0.75, 1.0]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 1, 1, 1, 2, 3, 4]
+        - [1, 2, 0, 3, 4, 0, 1, 1]
+      edge_attr: [[0, 1, 0], [1, 0, 0], [0, 1, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+  "C2H4":
+    chemical_name: Ethylene
+    mechanisms: [FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 2, "H": 4}
+    InChI_representation:
+      ffcm2: "InChI=1S/C2H4/c1-2/h1-2H2"
+    RMG_representation: |-
+      C2H4
+      multiplicity 1
+      1 C u0 p0 c0 {2,D} {3,S} {4,S}
+      2 C u0 p0 c0 {1,D} {5,S} {6,S}
+      3 H u0 p0 c0 {1,S}
+      4 H u0 p0 c0 {1,S}
+      5 H u0 p0 c0 {2,S}
+      6 H u0 p0 c0 {2,S}
+    train_input_representation:
+      symbols: ["C", "C", "H", "H", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 0.75, 1.0]
+        - [0, 0, 1, 0, 0, 0, 0.75, 1.0]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 0, 1, 1, 1, 2, 3, 4, 5]
+        - [1, 2, 3, 0, 4, 5, 0, 0, 1, 1]
+      edge_attr: [[0, 1, 0], [1, 0, 0], [1, 0, 0], [0, 1, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "C2H5":
+    chemical_name: Ethyl radical
+    mechanisms: [FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 2, "H": 5}
+    InChI_representation:
+      ffcm2: "InChI=1S/C2H5/c1-2/h1H2,2H3"
+    RMG_representation: |-
+      C2H5
+      multiplicity 2
+      1 C u1 p0 c0 {2,S} {3,S} {4,S}
+      2 C u0 p0 c0 {1,S} {5,S} {6,S} {7,S}
+      3 H u0 p0 c0 {1,S}
+      4 H u0 p0 c0 {1,S}
+      5 H u0 p0 c0 {2,S}
+      6 H u0 p0 c0 {2,S}
+      7 H u0 p0 c0 {2,S}
+    train_input_representation:
+      symbols: ["C", "C", "H", "H", "H", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 1, 0, 0.75, 0.75]
+        - [0, 0, 1, 0, 0, 0, 1.0, 1.0]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 0, 1, 1, 1, 1, 2, 3, 4, 5, 6]
+        - [1, 2, 3, 0, 4, 5, 6, 0, 0, 1, 1, 1]
+      edge_attr: [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+  "C2H6":
+    chemical_name: Ethane
+    mechanisms: [FFCM1_22, FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 2, "H": 6}
+    InChI_representation:
+      ffcm2: "InChI=1S/C2H6/c1-2/h1-2H3"
+    RMG_representation: |-
+      C2H6
+      multiplicity 1
+      1 C u0 p0 c0 {2,S} {3,S} {4,S} {5,S}
+      2 C u0 p0 c0 {1,S} {6,S} {7,S} {8,S}
+      3 H u0 p0 c0 {1,S}
+      4 H u0 p0 c0 {1,S}
+      5 H u0 p0 c0 {1,S}
+      6 H u0 p0 c0 {2,S}
+      7 H u0 p0 c0 {2,S}
+      8 H u0 p0 c0 {2,S}
+    train_input_representation:
+      symbols: ["C", "C", "H", "H", "H", "H", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 1.0, 1.0]
+        - [0, 0, 1, 0, 0, 0, 1.0, 1.0]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 0, 0, 1, 1, 1, 1, 2, 3, 4, 5, 6, 7]
+        - [1, 2, 3, 4, 0, 5, 6, 7, 0, 0, 0, 1, 1, 1]
+      edge_attr: [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "HCCO":
+    chemical_name: Ketenyl radical
+    mechanisms: [Ethylene_30]
+    net_reactive: true
+    composition: {"C": 2, "H": 1, "O": 1}
+    InChI_representation:
+      ffcm2: "InChI=1S/C2HO/c1-2-3/h1H"
+    RMG_representation: |-
+      HCCO
+      multiplicity 2
+      1 C u0 p0 c0 {2,T} {4,S}
+      2 C u0 p0 c0 {1,T} {3,S}
+      3 O u1 p2 c0 {2,S}
+      4 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["C", "C", "O", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 0.5, 1.0]
+        - [0, 0, 1, 0, 0, 0, 0.5, 1.0]
+        - [0, 1, 0, 0, 1, 2, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 1, 1, 2, 3]
+        - [1, 3, 0, 2, 1, 0]
+      edge_attr: [[0, 0, 1], [1, 0, 0], [0, 0, 1], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+  "CH2CO":
+    chemical_name: Ketene
+    mechanisms: [FFCM2_26, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 2, "H": 2, "O": 1}
+    InChI_representation:
+      ffcm2: "InChI=1S/C2H2O/c1-2-3/h1H2"
+    RMG_representation: |-
+      CH2CO
+      multiplicity 1
+      1 C u0 p0 c0 {2,D} {4,S} {5,S}
+      2 C u0 p0 c0 {1,D} {3,D}
+      3 O u0 p2 c0 {2,D}
+      4 H u0 p0 c0 {1,S}
+      5 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["C", "C", "O", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 0.75, 1.0]
+        - [0, 0, 1, 0, 0, 0, 0.5, 1.0]
+        - [0, 1, 0, 0, 0, 2, 0.25, 0.5]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 0, 1, 1, 2, 3, 4]
+        - [1, 3, 4, 0, 2, 1, 0, 0]
+      edge_attr: [[0, 1, 0], [1, 0, 0], [1, 0, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "CH3CO":
+    chemical_name: Acetyl radical
+    mechanisms: [Ethylene_30]
+    net_reactive: true
+    composition: {"C": 2, "H": 3, "O": 1}
+    InChI_representation:
+      ffcm2: "InChI=1S/C2H3O/c1-2-3/h1H3"
+    RMG_representation: |-
+      CH3CO
+      multiplicity 2
+      1 C u0 p0 c0 {2,S} {4,S} {5,S} {6,S}
+      2 C u1 p0 c0 {1,S} {3,D}
+      3 O u0 p2 c0 {2,D}
+      4 H u0 p0 c0 {1,S}
+      5 H u0 p0 c0 {1,S}
+      6 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["C", "C", "O", "H", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 1.0, 1.0]
+        - [0, 0, 1, 0, 1, 0, 0.5, 0.75]
+        - [0, 1, 0, 0, 0, 2, 0.25, 0.5]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 0, 0, 1, 1, 2, 3, 4, 5]
+        - [1, 3, 4, 5, 0, 2, 1, 0, 0, 0]
+      edge_attr: [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [0, 1, 0], [0, 1, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+  "H2CC":
+    chemical_name: Vinylidene
+    mechanisms: [FFCM1_22, Ethylene_30]
+    net_reactive: true
+    composition: {"C": 2, "H": 2}
+    InChI_representation:
+      ffcm2: "InChI=1S/C2H2/c1-2/h1H2"
+    RMG_representation: |-
+      H2CC
+      multiplicity 1
+      1 C u0 p0 c0 {2,D} {3,S} {4,S}
+      2 C u0 p1 c0 {1,D}
+      3 H u0 p0 c0 {1,S}
+      4 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["C", "C", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 0.75, 1.0]
+        - [0, 0, 1, 0, 0, 1, 0.25, 0.5]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 0, 1, 2, 3]
+        - [1, 2, 3, 0, 0, 0]
+      edge_attr: [[0, 1, 0], [1, 0, 0], [1, 0, 0], [0, 1, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "CH3O2":
+    chemical_name: Methyldioxy radical
+    mechanisms: [FFCM2_26]
+    net_reactive: true
+    composition: {"C": 1, "H": 3, "O": 2}
+    InChI_representation:
+      ffcm2: "InChI=1S/CH3O2/c1-3-2/h1H3"
+    RMG_representation: |-
+      CH3O2
+      multiplicity 2
+      1 C u0 p0 c0 {3,S} {4,S} {5,S} {6,S}
+      2 O u1 p2 c0 {3,S}
+      3 O u0 p2 c0 {1,S} {2,S}
+      4 H u0 p0 c0 {1,S}
+      5 H u0 p0 c0 {1,S}
+      6 H u0 p0 c0 {1,S}
+    train_input_representation:
+      symbols: ["C", "O", "O", "H", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 1.0, 1.0]
+        - [0, 1, 0, 0, 1, 2, 0.25, 0.25]
+        - [0, 1, 0, 0, 0, 2, 0.5, 0.5]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 0, 0, 1, 2, 2, 3, 4, 5]
+        - [2, 3, 4, 5, 2, 0, 1, 0, 0, 0]
+      edge_attr: [[1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+  "PC3H4":
+    chemical_name: Propyne
+    mechanisms: [Ethylene_30]
+    net_reactive: true
+    composition: {"C": 3, "H": 4}
+    InChI_representation:
+      ffcm2: "InChI=1S/C3H4/c1-3-2/h1H,2H3"
+    RMG_representation: |-
+      PC3H4
+      multiplicity 1
+      1 C u0 p0 c0 {3,T} {4,S}
+      2 C u0 p0 c0 {3,S} {5,S} {6,S} {7,S}
+      3 C u0 p0 c0 {1,T} {2,S}
+      4 H u0 p0 c0 {1,S}
+      5 H u0 p0 c0 {2,S}
+      6 H u0 p0 c0 {2,S}
+      7 H u0 p0 c0 {2,S}
+    train_input_representation:
+      symbols: ["C", "C", "C", "H", "H", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 0.5, 1.0]
+        - [0, 0, 1, 0, 0, 0, 1.0, 1.0]
+        - [0, 0, 1, 0, 0, 0, 0.5, 1.0]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 1, 1, 1, 1, 2, 2, 3, 4, 5, 6]
+        - [2, 3, 2, 4, 5, 6, 0, 1, 0, 1, 1, 1]
+      edge_attr: [[0, 0, 1], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [0, 0, 1], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 1
+      spin_one_hot: [1, 0, 0]
+
+  "C3H3":
+    chemical_name: Propargyl radical
+    mechanisms: [Ethylene_30]
+    net_reactive: true
+    composition: {"C": 3, "H": 3}
+    InChI_representation:
+      ffcm2: "InChI=1S/C3H3/c1-3-2/h1H,2H2"
+    RMG_representation: |-
+      C3H3
+      multiplicity 2
+      1 C u0 p0 c0 {3,T} {4,S}
+      2 C u1 p0 c0 {3,S} {5,S} {6,S}
+      3 C u0 p0 c0 {1,T} {2,S}
+      4 H u0 p0 c0 {1,S}
+      5 H u0 p0 c0 {2,S}
+      6 H u0 p0 c0 {2,S}
+    train_input_representation:
+      symbols: ["C", "C", "C", "H", "H", "H"]
+      X:
+        - [0, 0, 1, 0, 0, 0, 0.5, 1.0]
+        - [0, 0, 1, 0, 1, 0, 0.75, 0.75]
+        - [0, 0, 1, 0, 0, 0, 0.5, 1.0]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+        - [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      edge_index:
+        - [0, 0, 1, 1, 1, 2, 2, 3, 4, 5]
+        - [2, 3, 2, 4, 5, 0, 1, 0, 1, 1]
+      edge_attr: [[0, 0, 1], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0], [0, 0, 1], [1, 0, 0], [1, 0, 0], [1, 0, 0], [1, 0, 0]]
+      spin_multiplicity: 2
+      spin_one_hot: [0, 1, 0]
+
+sources:
+  ffcm2_url: https://web.stanford.edu/group/haiwanglab/FFCM2/docs/TrialModel/Species/
+  ffcm2_page_sha256: 6a752f6c63e0ab28557b6ca2f90823b5d0b28c55539ac859c01138c8727b3dff
+  rmg_revision: 2cb99fa455b0cd65663bb85e84ecde81b38bf1bd
+  rmg_documentation: https://reactionmechanismgenerator.github.io/RMG-Py/reference/molecule/adjlist.html
+  mechanisms:
+    LiDryer:
+      sha256: d0f5a97e56a52ef70af0bab90d98df01fc6034b5ac384747594fa2255ac62cb7
+      species_count: 9
+      species_order: ["H2", "O2", "H2O", "H", "O", "OH", "HO2", "H2O2", "N2"]
+    FFCM1_22:
+      sha256: 2255a3c996f5a15e8ca1f6dd6d2aedad7d094ad392bccc4c3c86e376f60c6e38
+      species_count: 22
+      species_order: ["H2", "H", "O", "O2", "OH", "H2O", "HO2", "H2O2", "CO", "CO2", "CH2", "CH3", "CH4", "HCO", "CH2O", "CH3O", "C2H2", "C2H4", "C2H5", "C2H6", "H2CC", "N2"]
+    FFCM2_26:
+      sha256: e52a30e337821f91dc88078375e26e71673e76419fdf4d5513ed588e5a92437c
+      species_count: 26
+      species_order: ["H", "H2", "O", "O2", "OH", "H2O", "HO2", "H2O2", "N2", "CH2", "CH2(S)", "CH3", "CH4", "CO", "CO2", "HCO", "CH2O", "CH2OH", "CH3O", "C2H2", "C2H3", "C2H4", "C2H5",
+        "C2H6", "CH2CO", "CH3O2"]
+    Ethylene_30:
+      sha256: dacebd0519a0f7af0817ef9061369313288c0954f9fc65cfe52ae9eac696903f
+      species_count: 30
+      species_order: ["H2", "H", "O", "O2", "OH", "H2O", "HO2", "CH", "CH2", "CH2(S)", "CH3", "CH4", "CO", "CO2", "HCO", "CH2O", "CH3O", "C2H", "C2H2", "C2H3", "C2H4", "C2H5", "C2H6",
+        "HCCO", "CH2CO", "CH3CO", "H2CC", "PC3H4", "C3H3", "N2"]
+  rmg_entries:
+    "H":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L304-L306
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4164-L4166
+    "H2":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L432-L434
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L6413-L6415
+    "O":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L315-L317
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L6337-L6339
+    "O2":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L98-L101
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L5716-L5719
+    "OH":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L427-L430
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L45-L48
+    "H2O":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L468-L471
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L3075-L3078
+    "HO2":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L237-L241
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L7051-L7055
+    "H2O2":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L143-L147
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L683-L687
+    "N2":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L33-L35
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L6751-L6753
+    "CH":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L287-L290
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L5-L8
+    "CH2":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L219-L223
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L15-L19
+    "CH2(S)":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L225-L228
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L21-L24
+    "CH3":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L230-L235
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L26-L31
+    "CH4":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L256-L261
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L33-L38
+    "CO":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L292-L294
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L5296-L5298
+    "CO2":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L422-L425
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L5380-L5383
+    "HCO":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L407-L411
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L5176-L5180
+    "CH2O":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L84-L88
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4395-L4399
+    "CH2OH":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L90-L96
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4401-L4407
+    "CH3O":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L135-L141
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L2594-L2600
+    "C2H":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L263-L267
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4095-L4099
+    "C2H2":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L201-L205
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4843-L4847
+    "C2H3":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L399-L405
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4835-L4841
+    "C2H4":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L391-L397
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4827-L4833
+    "C2H5":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L381-L389
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4817-L4825
+    "C2H6":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L371-L379
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4807-L4815
+    "HCCO":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L269-L274
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L545-L550
+    "CH2CO":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L491-L496
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L1959-L1964
+    "CH3CO":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L473-L480
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L2008-L2015
+    "H2CC":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L462-L466
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L3695-L3699
+    "CH3O2":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L24-L31
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/CurranPentane/dictionary.txt#L9113-L9120
+    "PC3H4":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/C3/dictionary.txt#L449-L456
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4264-L4271
+    "C3H3":
+      primary: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/C3/dictionary.txt#L1-L8
+      cross_check: https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L2835-L2842

@@ -1,0 +1,12 @@
+# Local metadata and temporary spreadsheets
+.DS_Store
+~$*
+
+# Python tools and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example

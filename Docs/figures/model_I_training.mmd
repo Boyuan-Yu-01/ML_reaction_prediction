@@ -1,0 +1,25 @@
+flowchart TD
+    A["Training species pool<br/>26 species"]
+    A --> B["Enumerate atom-balanced reactions<br/>Maximum 2 reactants and 3 products"]
+    B --> C["4,312 candidate equations"]
+
+    D["LiDryer + FFCM1_22 + FFCM2_26"] --> E["Extract enlisted reactions"]
+
+    C --> F["Match candidate equations"]
+    E --> F
+
+    F --> G["Positive<br/>169 equations"]
+    F --> H["Unlabeled<br/>4,143 equations"]
+
+    G --> I["Model I"]
+    H --> I
+
+    I --> J["Reaction scores"]
+    J --> K["Pairwise ranking loss"]
+    K --> L["Backpropagation"]
+    L --> M["Update GNN and MLP parameters"]
+    M --> I
+
+    style G fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style H fill:#fef3c7,stroke:#d97706,color:#78350f
+    style I fill:#dbeafe,stroke:#2563eb,color:#172554

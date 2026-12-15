@@ -1,0 +1,1584 @@
+{
+  "schema_version": 1,
+  "node_features": ["is_H", "is_O", "is_C", "formal_charge", "radical_electrons", "lone_pairs", "degree_over_4", "bond_order_sum_over_4"],
+  "edge_features": ["single", "double", "triple"],
+  "spin_features": ["singlet", "doublet", "triplet"],
+  "indexing": "X[i] and symbols[i] refer to RMG atom i+1 in the normalized adjacency list. Edge indices start at 0. Each bond occurs in both directions.",
+  "nitrogen": "N2 is a collider with net_reactive=false. Its N symbols have [0,0,0] for is_H, is_O, is_C.",
+  "sources": {
+    "ffcm2_url": "https://web.stanford.edu/group/haiwanglab/FFCM2/docs/TrialModel/Species/",
+    "ffcm2_page_sha256": "6a752f6c63e0ab28557b6ca2f90823b5d0b28c55539ac859c01138c8727b3dff",
+    "rmg_revision": "2cb99fa455b0cd65663bb85e84ecde81b38bf1bd",
+    "rmg_documentation": "https://reactionmechanismgenerator.github.io/RMG-Py/reference/molecule/adjlist.html",
+    "mechanisms": {
+      "LiDryer": {
+        "sha256": "d0f5a97e56a52ef70af0bab90d98df01fc6034b5ac384747594fa2255ac62cb7",
+        "species_count": 9,
+        "species_order": ["H2", "O2", "H2O", "H", "O", "OH", "HO2", "H2O2", "N2"]
+      },
+      "FFCM1_22": {
+        "sha256": "2255a3c996f5a15e8ca1f6dd6d2aedad7d094ad392bccc4c3c86e376f60c6e38",
+        "species_count": 22,
+        "species_order": ["H2", "H", "O", "O2", "OH", "H2O", "HO2", "H2O2", "CO", "CO2", "CH2", "CH3", "CH4", "HCO", "CH2O", "CH3O", "C2H2", "C2H4", "C2H5", "C2H6", "H2CC", "N2"]
+      },
+      "FFCM2_26": {
+        "sha256": "e52a30e337821f91dc88078375e26e71673e76419fdf4d5513ed588e5a92437c",
+        "species_count": 26,
+        "species_order": ["H", "H2", "O", "O2", "OH", "H2O", "HO2", "H2O2", "N2", "CH2", "CH2(S)", "CH3", "CH4", "CO", "CO2", "HCO", "CH2O", "CH2OH", "CH3O", "C2H2", "C2H3", "C2H4", "C2H5", "C2H6", "CH2CO", "CH3O2"]
+      },
+      "Ethylene_30": {
+        "sha256": "dacebd0519a0f7af0817ef9061369313288c0954f9fc65cfe52ae9eac696903f",
+        "species_count": 30,
+        "species_order": ["H2", "H", "O", "O2", "OH", "H2O", "HO2", "CH", "CH2", "CH2(S)", "CH3", "CH4", "CO", "CO2", "HCO", "CH2O", "CH3O", "C2H", "C2H2", "C2H3", "C2H4", "C2H5", "C2H6", "HCCO", "CH2CO", "CH3CO", "H2CC", "PC3H4", "C3H3", "N2"]
+      }
+    }
+  },
+  "species": {
+    "H": {
+      "chemical_name": "Hydrogen atom",
+      "mechanisms": ["LiDryer", "FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "H": 1
+      },
+      "inchi_ffcm2": "InChI=1S/H",
+      "inchi": "InChI=1S/H",
+      "rmg_adjacency_list": "H\nmultiplicity 2\n1 H u1 p0 c0",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["H"],
+      "X": [
+        [1, 0, 0, 0, 1, 0, 0.0, 0.0]
+      ],
+      "edge_index": [
+        [],
+        []
+      ],
+      "edge_attr": [],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "H",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L304-L306",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "H",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4164-L4166",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1]
+      }
+    },
+    "H2": {
+      "chemical_name": "Hydrogen",
+      "mechanisms": ["LiDryer", "FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "H": 2
+      },
+      "inchi_ffcm2": "InChI=1S/H2/h1H",
+      "inchi": "InChI=1S/H2/h1H",
+      "rmg_adjacency_list": "H2\nmultiplicity 1\n1 H u0 p0 c0 {2,S}\n2 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["H", "H"],
+      "X": [
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 1],
+        [1, 0]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "H2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L432-L434",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "H2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L6413-L6415",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2]
+      }
+    },
+    "O": {
+      "chemical_name": "Oxygen atom",
+      "mechanisms": ["LiDryer", "FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "O": 1
+      },
+      "inchi_ffcm2": "InChI=1S/O",
+      "inchi": "InChI=1S/O",
+      "rmg_adjacency_list": "O\nmultiplicity 3\n1 O u2 p2 c0",
+      "spin_multiplicity": 3,
+      "spin_one_hot": [0, 0, 1],
+      "symbols": ["O"],
+      "X": [
+        [0, 1, 0, 0, 2, 2, 0.0, 0.0]
+      ],
+      "edge_index": [
+        [],
+        []
+      ],
+      "edge_attr": [],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "O",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L315-L317",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "O",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L6337-L6339",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1]
+      }
+    },
+    "O2": {
+      "chemical_name": "Oxygen",
+      "mechanisms": ["LiDryer", "FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "O": 2
+      },
+      "inchi_ffcm2": "InChI=1S/O2/c1-2",
+      "inchi": "InChI=1S/O2/c1-2",
+      "rmg_adjacency_list": "O2\nmultiplicity 3\n1 O u1 p2 c0 {2,S}\n2 O u1 p2 c0 {1,S}",
+      "spin_multiplicity": 3,
+      "spin_one_hot": [0, 0, 1],
+      "symbols": ["O", "O"],
+      "X": [
+        [0, 1, 0, 0, 1, 2, 0.25, 0.25],
+        [0, 1, 0, 0, 1, 2, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 1],
+        [1, 0]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "O2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L98-L101",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "O2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L5716-L5719",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2]
+      }
+    },
+    "OH": {
+      "chemical_name": "Hydroxyl radical",
+      "mechanisms": ["LiDryer", "FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "H": 1,
+        "O": 1
+      },
+      "inchi_ffcm2": "InChI=1S/HO/h1H",
+      "inchi": "InChI=1S/HO/h1H",
+      "rmg_adjacency_list": "OH\nmultiplicity 2\n1 O u1 p2 c0 {2,S}\n2 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["O", "H"],
+      "X": [
+        [0, 1, 0, 0, 1, 2, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 1],
+        [1, 0]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "OH",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L427-L430",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "OH",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L45-L48",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2]
+      }
+    },
+    "H2O": {
+      "chemical_name": "Water",
+      "mechanisms": ["LiDryer", "FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "H": 2,
+        "O": 1
+      },
+      "inchi_ffcm2": "InChI=1S/H2O/h1H2",
+      "inchi": "InChI=1S/H2O/h1H2",
+      "rmg_adjacency_list": "H2O\nmultiplicity 1\n1 O u0 p2 c0 {2,S} {3,S}\n2 H u0 p0 c0 {1,S}\n3 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["O", "H", "H"],
+      "X": [
+        [0, 1, 0, 0, 0, 2, 0.5, 0.5],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 1, 2],
+        [1, 2, 0, 0]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "H2O",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L468-L471",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "H2O",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L3075-L3078",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3]
+      }
+    },
+    "HO2": {
+      "chemical_name": "Hydroperoxy radical",
+      "mechanisms": ["LiDryer", "FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "H": 1,
+        "O": 2
+      },
+      "inchi_ffcm2": "InChI=1S/HO2/c1-2/h1H",
+      "inchi": "InChI=1S/HO2/c1-2/h1H",
+      "rmg_adjacency_list": "HO2\nmultiplicity 2\n1 O u0 p2 c0 {2,S} {3,S}\n2 O u1 p2 c0 {1,S}\n3 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["O", "O", "H"],
+      "X": [
+        [0, 1, 0, 0, 0, 2, 0.5, 0.5],
+        [0, 1, 0, 0, 1, 2, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 1, 2],
+        [1, 2, 0, 0]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "HO2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L237-L241",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 3]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "HO2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L7051-L7055",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 3]
+      }
+    },
+    "H2O2": {
+      "chemical_name": "Hydrogen peroxide",
+      "mechanisms": ["LiDryer", "FFCM1_22", "FFCM2_26"],
+      "net_reactive": true,
+      "composition": {
+        "H": 2,
+        "O": 2
+      },
+      "inchi_ffcm2": "InChI=1S/H2O2/c1-2/h1-2H",
+      "inchi": "InChI=1S/H2O2/c1-2/h1-2H",
+      "rmg_adjacency_list": "H2O2\nmultiplicity 1\n1 O u0 p2 c0 {2,S} {3,S}\n2 O u0 p2 c0 {1,S} {4,S}\n3 H u0 p0 c0 {1,S}\n4 H u0 p0 c0 {2,S}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["O", "O", "H", "H"],
+      "X": [
+        [0, 1, 0, 0, 0, 2, 0.5, 0.5],
+        [0, 1, 0, 0, 0, 2, 0.5, 0.5],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 1, 1, 2, 3],
+        [1, 2, 0, 3, 0, 1]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "H2O2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L143-L147",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "H2O2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L683-L687",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4]
+      }
+    },
+    "N2": {
+      "chemical_name": "Nitrogen",
+      "mechanisms": ["LiDryer", "FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": false,
+      "composition": {
+        "N": 2
+      },
+      "inchi_ffcm2": "InChI=1S/N2/c1-2",
+      "inchi": "InChI=1S/N2/c1-2",
+      "rmg_adjacency_list": "N2\nmultiplicity 1\n1 N u0 p1 c0 {2,T}\n2 N u0 p1 c0 {1,T}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["N", "N"],
+      "X": [
+        [0, 0, 0, 0, 0, 1, 0.25, 0.75],
+        [0, 0, 0, 0, 0, 1, 0.25, 0.75]
+      ],
+      "edge_index": [
+        [0, 1],
+        [1, 0]
+      ],
+      "edge_attr": [
+        [0, 0, 1],
+        [0, 0, 1]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "N2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L33-L35",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "N2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L6751-L6753",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2]
+      }
+    },
+    "CH": {
+      "chemical_name": "Methylidyne",
+      "mechanisms": ["Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 1,
+        "H": 1
+      },
+      "inchi_ffcm2": "InChI=1S/CH/h1H",
+      "inchi": "InChI=1S/CH/h1H",
+      "rmg_adjacency_list": "CH\nmultiplicity 2\n1 C u1 p1 c0 {2,S}\n2 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["C", "H"],
+      "X": [
+        [0, 0, 1, 0, 1, 1, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 1],
+        [1, 0]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "CH",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L287-L290",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "CH",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L5-L8",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2]
+      }
+    },
+    "CH2": {
+      "chemical_name": "Methylene radical triplet",
+      "mechanisms": ["FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 1,
+        "H": 2
+      },
+      "inchi_ffcm2": "InChI=1S/CH2/h1H2",
+      "inchi": "InChI=1S/CH2/h1H2",
+      "rmg_adjacency_list": "CH2\nmultiplicity 3\n1 C u2 p0 c0 {2,S} {3,S}\n2 H u0 p0 c0 {1,S}\n3 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 3,
+      "spin_one_hot": [0, 0, 1],
+      "symbols": ["C", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 2, 0, 0.5, 0.5],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 1, 2],
+        [1, 2, 0, 0]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "CH2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L219-L223",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 3]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "CH2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L15-L19",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 3]
+      }
+    },
+    "CH2(S)": {
+      "chemical_name": "Methylene radical singlet",
+      "mechanisms": ["FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 1,
+        "H": 2
+      },
+      "inchi_ffcm2": "SINGLET_InChI=1S/CH2/h1H2",
+      "inchi": "InChI=1S/CH2/h1H2",
+      "rmg_adjacency_list": "CH2(S)\nmultiplicity 1\n1 C u0 p1 c0 {2,S} {3,S}\n2 H u0 p0 c0 {1,S}\n3 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["C", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 1, 0.5, 0.5],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 1, 2],
+        [1, 2, 0, 0]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "CH2(S)",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L225-L228",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "CH2*",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L21-L24",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3]
+      }
+    },
+    "CH3": {
+      "chemical_name": "Methyl radical",
+      "mechanisms": ["FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 1,
+        "H": 3
+      },
+      "inchi_ffcm2": "InChI=1S/CH3/h1H3",
+      "inchi": "InChI=1S/CH3/h1H3",
+      "rmg_adjacency_list": "CH3\nmultiplicity 2\n1 C u1 p0 c0 {2,S} {3,S} {4,S}\n2 H u0 p0 c0 {1,S}\n3 H u0 p0 c0 {1,S}\n4 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["C", "H", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 1, 0, 0.75, 0.75],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 0, 1, 2, 3],
+        [1, 2, 3, 0, 0, 0]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "CH3",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L230-L235",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "CH3",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L26-L31",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4]
+      }
+    },
+    "CH4": {
+      "chemical_name": "Methane",
+      "mechanisms": ["FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 1,
+        "H": 4
+      },
+      "inchi_ffcm2": "InChI=1S/CH4/h1H4",
+      "inchi": "InChI=1S/CH4/h1H4",
+      "rmg_adjacency_list": "CH4\nmultiplicity 1\n1 C u0 p0 c0 {2,S} {3,S} {4,S} {5,S}\n2 H u0 p0 c0 {1,S}\n3 H u0 p0 c0 {1,S}\n4 H u0 p0 c0 {1,S}\n5 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["C", "H", "H", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 1.0, 1.0],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 0, 0, 1, 2, 3, 4],
+        [1, 2, 3, 4, 0, 0, 0, 0]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "CH4",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L256-L261",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4, 5]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "CH4",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L33-L38",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4, 5]
+      }
+    },
+    "CO": {
+      "chemical_name": "Carbon monoxide",
+      "mechanisms": ["FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 1,
+        "O": 1
+      },
+      "inchi_ffcm2": "InChI=1S/CO/c1-2",
+      "inchi": "InChI=1S/CO/c1-2",
+      "rmg_adjacency_list": "CO\nmultiplicity 1\n1 C u0 p1 c-1 {2,T}\n2 O u0 p1 c+1 {1,T}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["C", "O"],
+      "X": [
+        [0, 0, 1, -1, 0, 1, 0.25, 0.75],
+        [0, 1, 0, 1, 0, 1, 0.25, 0.75]
+      ],
+      "edge_index": [
+        [0, 1],
+        [1, 0]
+      ],
+      "edge_attr": [
+        [0, 0, 1],
+        [0, 0, 1]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "CO",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L292-L294",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "CO",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L5296-L5298",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2]
+      }
+    },
+    "CO2": {
+      "chemical_name": "Carbon dioxide",
+      "mechanisms": ["FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 1,
+        "O": 2
+      },
+      "inchi_ffcm2": "InChI=1S/CO2/c2-1-3",
+      "inchi": "InChI=1S/CO2/c2-1-3",
+      "rmg_adjacency_list": "CO2\nmultiplicity 1\n1 C u0 p0 c0 {2,D} {3,D}\n2 O u0 p2 c0 {1,D}\n3 O u0 p2 c0 {1,D}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["C", "O", "O"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 0.5, 1.0],
+        [0, 1, 0, 0, 0, 2, 0.25, 0.5],
+        [0, 1, 0, 0, 0, 2, 0.25, 0.5]
+      ],
+      "edge_index": [
+        [0, 0, 1, 2],
+        [1, 2, 0, 0]
+      ],
+      "edge_attr": [
+        [0, 1, 0],
+        [0, 1, 0],
+        [0, 1, 0],
+        [0, 1, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "CO2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L422-L425",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "CO2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L5380-L5383",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3]
+      }
+    },
+    "HCO": {
+      "chemical_name": "Formyl radical",
+      "mechanisms": ["FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 1,
+        "H": 1,
+        "O": 1
+      },
+      "inchi_ffcm2": "InChI=1S/CHO/c1-2/h1H",
+      "inchi": "InChI=1S/CHO/c1-2/h1H",
+      "rmg_adjacency_list": "HCO\nmultiplicity 2\n1 C u1 p0 c0 {2,D} {3,S}\n2 O u0 p2 c0 {1,D}\n3 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["C", "O", "H"],
+      "X": [
+        [0, 0, 1, 0, 1, 0, 0.5, 0.75],
+        [0, 1, 0, 0, 0, 2, 0.25, 0.5],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 1, 2],
+        [1, 2, 0, 0]
+      ],
+      "edge_attr": [
+        [0, 1, 0],
+        [1, 0, 0],
+        [0, 1, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "HCO",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L407-L411",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 3, 2]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "HCO",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L5176-L5180",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 3, 2]
+      }
+    },
+    "CH2O": {
+      "chemical_name": "Formaldehyde",
+      "mechanisms": ["FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 1,
+        "H": 2,
+        "O": 1
+      },
+      "inchi_ffcm2": "InChI=1S/CH2O/c1-2/h1H2",
+      "inchi": "InChI=1S/CH2O/c1-2/h1H2",
+      "rmg_adjacency_list": "CH2O\nmultiplicity 1\n1 C u0 p0 c0 {2,D} {3,S} {4,S}\n2 O u0 p2 c0 {1,D}\n3 H u0 p0 c0 {1,S}\n4 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["C", "O", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 0.75, 1.0],
+        [0, 1, 0, 0, 0, 2, 0.25, 0.5],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 0, 1, 2, 3],
+        [1, 2, 3, 0, 0, 0]
+      ],
+      "edge_attr": [
+        [0, 1, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [0, 1, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "CH2O",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L84-L88",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "CH2O",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4395-L4399",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4]
+      }
+    },
+    "CH2OH": {
+      "chemical_name": "Hydroxymethyl radical",
+      "mechanisms": ["FFCM2_26"],
+      "net_reactive": true,
+      "composition": {
+        "C": 1,
+        "H": 3,
+        "O": 1
+      },
+      "inchi_ffcm2": "InChI=1S/CH3O/c1-2/h2H,1H2",
+      "inchi": "InChI=1S/CH3O/c1-2/h2H,1H2",
+      "rmg_adjacency_list": "CH2OH\nmultiplicity 2\n1 C u1 p0 c0 {2,S} {3,S} {4,S}\n2 O u0 p2 c0 {1,S} {5,S}\n3 H u0 p0 c0 {1,S}\n4 H u0 p0 c0 {1,S}\n5 H u0 p0 c0 {2,S}",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["C", "O", "H", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 1, 0, 0.75, 0.75],
+        [0, 1, 0, 0, 0, 2, 0.5, 0.5],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 0, 1, 1, 2, 3, 4],
+        [1, 2, 3, 0, 4, 0, 0, 1]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "CH2OH",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L90-L96",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4, 5]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "CH2OH",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4401-L4407",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4, 5]
+      }
+    },
+    "CH3O": {
+      "chemical_name": "Methoxy radical",
+      "mechanisms": ["FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 1,
+        "H": 3,
+        "O": 1
+      },
+      "inchi_ffcm2": "InChI=1S/CH3O/c1-2/h1H3",
+      "inchi": "InChI=1S/CH3O/c1-2/h1H3",
+      "rmg_adjacency_list": "CH3O\nmultiplicity 2\n1 C u0 p0 c0 {2,S} {3,S} {4,S} {5,S}\n2 O u1 p2 c0 {1,S}\n3 H u0 p0 c0 {1,S}\n4 H u0 p0 c0 {1,S}\n5 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["C", "O", "H", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 1.0, 1.0],
+        [0, 1, 0, 0, 1, 2, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 0, 0, 1, 2, 3, 4],
+        [1, 2, 3, 4, 0, 0, 0, 0]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "CH3O",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L135-L141",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4, 5]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "CH3O",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L2594-L2600",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4, 5]
+      }
+    },
+    "C2H": {
+      "chemical_name": "Ethynyl radical",
+      "mechanisms": ["Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 2,
+        "H": 1
+      },
+      "inchi_ffcm2": "InChI=1S/C2H/c1-2/h1H",
+      "inchi": "InChI=1S/C2H/c1-2/h1H",
+      "rmg_adjacency_list": "C2H\nmultiplicity 2\n1 C u0 p0 c0 {2,T} {3,S}\n2 C u1 p0 c0 {1,T}\n3 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["C", "C", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 0.5, 1.0],
+        [0, 0, 1, 0, 1, 0, 0.25, 0.75],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 1, 2],
+        [1, 2, 0, 0]
+      ],
+      "edge_attr": [
+        [0, 0, 1],
+        [1, 0, 0],
+        [0, 0, 1],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "C2H",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L263-L267",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 3]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "C2H",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4095-L4099",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 3]
+      }
+    },
+    "C2H2": {
+      "chemical_name": "Acetylene",
+      "mechanisms": ["FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 2,
+        "H": 2
+      },
+      "inchi_ffcm2": "InChI=1S/C2H2/c1-2/h1-2H",
+      "inchi": "InChI=1S/C2H2/c1-2/h1-2H",
+      "rmg_adjacency_list": "C2H2\nmultiplicity 1\n1 C u0 p0 c0 {2,T} {3,S}\n2 C u0 p0 c0 {1,T} {4,S}\n3 H u0 p0 c0 {1,S}\n4 H u0 p0 c0 {2,S}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["C", "C", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 0.5, 1.0],
+        [0, 0, 1, 0, 0, 0, 0.5, 1.0],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 1, 1, 2, 3],
+        [1, 2, 0, 3, 0, 1]
+      ],
+      "edge_attr": [
+        [0, 0, 1],
+        [1, 0, 0],
+        [0, 0, 1],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "C2H2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L201-L205",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "C2H2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4843-L4847",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4]
+      }
+    },
+    "C2H3": {
+      "chemical_name": "Vinyl radical",
+      "mechanisms": ["FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 2,
+        "H": 3
+      },
+      "inchi_ffcm2": "InChI=1S/C2H3/c1-2/h1H,2H2",
+      "inchi": "InChI=1S/C2H3/c1-2/h1H,2H2",
+      "rmg_adjacency_list": "C2H3\nmultiplicity 2\n1 C u1 p0 c0 {2,D} {3,S}\n2 C u0 p0 c0 {1,D} {4,S} {5,S}\n3 H u0 p0 c0 {1,S}\n4 H u0 p0 c0 {2,S}\n5 H u0 p0 c0 {2,S}",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["C", "C", "H", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 1, 0, 0.5, 0.75],
+        [0, 0, 1, 0, 0, 0, 0.75, 1.0],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 1, 1, 1, 2, 3, 4],
+        [1, 2, 0, 3, 4, 0, 1, 1]
+      ],
+      "edge_attr": [
+        [0, 1, 0],
+        [1, 0, 0],
+        [0, 1, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "C2H3",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L399-L405",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [2, 1, 5, 3, 4]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "C2H3",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4835-L4841",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [2, 1, 5, 3, 4]
+      }
+    },
+    "C2H4": {
+      "chemical_name": "Ethylene",
+      "mechanisms": ["FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 2,
+        "H": 4
+      },
+      "inchi_ffcm2": "InChI=1S/C2H4/c1-2/h1-2H2",
+      "inchi": "InChI=1S/C2H4/c1-2/h1-2H2",
+      "rmg_adjacency_list": "C2H4\nmultiplicity 1\n1 C u0 p0 c0 {2,D} {3,S} {4,S}\n2 C u0 p0 c0 {1,D} {5,S} {6,S}\n3 H u0 p0 c0 {1,S}\n4 H u0 p0 c0 {1,S}\n5 H u0 p0 c0 {2,S}\n6 H u0 p0 c0 {2,S}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["C", "C", "H", "H", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 0.75, 1.0],
+        [0, 0, 1, 0, 0, 0, 0.75, 1.0],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 0, 1, 1, 1, 2, 3, 4, 5],
+        [1, 2, 3, 0, 4, 5, 0, 0, 1, 1]
+      ],
+      "edge_attr": [
+        [0, 1, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [0, 1, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "C2H4",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L391-L397",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4, 5, 6]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "C2H4",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4827-L4833",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4, 5, 6]
+      }
+    },
+    "C2H5": {
+      "chemical_name": "Ethyl radical",
+      "mechanisms": ["FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 2,
+        "H": 5
+      },
+      "inchi_ffcm2": "InChI=1S/C2H5/c1-2/h1H2,2H3",
+      "inchi": "InChI=1S/C2H5/c1-2/h1H2,2H3",
+      "rmg_adjacency_list": "C2H5\nmultiplicity 2\n1 C u1 p0 c0 {2,S} {3,S} {4,S}\n2 C u0 p0 c0 {1,S} {5,S} {6,S} {7,S}\n3 H u0 p0 c0 {1,S}\n4 H u0 p0 c0 {1,S}\n5 H u0 p0 c0 {2,S}\n6 H u0 p0 c0 {2,S}\n7 H u0 p0 c0 {2,S}",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["C", "C", "H", "H", "H", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 1, 0, 0.75, 0.75],
+        [0, 0, 1, 0, 0, 0, 1.0, 1.0],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 0, 1, 1, 1, 1, 2, 3, 4, 5, 6],
+        [1, 2, 3, 0, 4, 5, 6, 0, 0, 1, 1, 1]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "C2H5",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L381-L389",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [2, 1, 6, 7, 3, 4, 5]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "C2H5",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4817-L4825",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [2, 1, 6, 7, 3, 4, 5]
+      }
+    },
+    "C2H6": {
+      "chemical_name": "Ethane",
+      "mechanisms": ["FFCM1_22", "FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 2,
+        "H": 6
+      },
+      "inchi_ffcm2": "InChI=1S/C2H6/c1-2/h1-2H3",
+      "inchi": "InChI=1S/C2H6/c1-2/h1-2H3",
+      "rmg_adjacency_list": "C2H6\nmultiplicity 1\n1 C u0 p0 c0 {2,S} {3,S} {4,S} {5,S}\n2 C u0 p0 c0 {1,S} {6,S} {7,S} {8,S}\n3 H u0 p0 c0 {1,S}\n4 H u0 p0 c0 {1,S}\n5 H u0 p0 c0 {1,S}\n6 H u0 p0 c0 {2,S}\n7 H u0 p0 c0 {2,S}\n8 H u0 p0 c0 {2,S}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["C", "C", "H", "H", "H", "H", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 1.0, 1.0],
+        [0, 0, 1, 0, 0, 0, 1.0, 1.0],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 0, 0, 1, 1, 1, 1, 2, 3, 4, 5, 6, 7],
+        [1, 2, 3, 4, 0, 5, 6, 7, 0, 0, 0, 1, 1, 1]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "C2H6",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L371-L379",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4, 5, 6, 7, 8]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "C2H6",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4807-L4815",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4, 5, 6, 7, 8]
+      }
+    },
+    "HCCO": {
+      "chemical_name": "Ketenyl radical",
+      "mechanisms": ["Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 2,
+        "H": 1,
+        "O": 1
+      },
+      "inchi_ffcm2": "InChI=1S/C2HO/c1-2-3/h1H",
+      "inchi": "InChI=1S/C2HO/c1-2-3/h1H",
+      "rmg_adjacency_list": "HCCO\nmultiplicity 2\n1 C u0 p0 c0 {2,T} {4,S}\n2 C u0 p0 c0 {1,T} {3,S}\n3 O u1 p2 c0 {2,S}\n4 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["C", "C", "O", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 0.5, 1.0],
+        [0, 0, 1, 0, 0, 0, 0.5, 1.0],
+        [0, 1, 0, 0, 1, 2, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 1, 1, 2, 3],
+        [1, 3, 0, 2, 1, 0]
+      ],
+      "edge_attr": [
+        [0, 0, 1],
+        [1, 0, 0],
+        [0, 0, 1],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "HCCO",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L269-L274",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "HCCO",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L545-L550",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4]
+      }
+    },
+    "CH2CO": {
+      "chemical_name": "Ketene",
+      "mechanisms": ["FFCM2_26", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 2,
+        "H": 2,
+        "O": 1
+      },
+      "inchi_ffcm2": "InChI=1S/C2H2O/c1-2-3/h1H2",
+      "inchi": "InChI=1S/C2H2O/c1-2-3/h1H2",
+      "rmg_adjacency_list": "CH2CO\nmultiplicity 1\n1 C u0 p0 c0 {2,D} {4,S} {5,S}\n2 C u0 p0 c0 {1,D} {3,D}\n3 O u0 p2 c0 {2,D}\n4 H u0 p0 c0 {1,S}\n5 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["C", "C", "O", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 0.75, 1.0],
+        [0, 0, 1, 0, 0, 0, 0.5, 1.0],
+        [0, 1, 0, 0, 0, 2, 0.25, 0.5],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 0, 1, 1, 2, 3, 4],
+        [1, 3, 4, 0, 2, 1, 0, 0]
+      ],
+      "edge_attr": [
+        [0, 1, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [0, 1, 0],
+        [0, 1, 0],
+        [0, 1, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "CH2CO",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L491-L496",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 5, 3, 4]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "CH2CO",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L1959-L1964",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 5, 3, 4]
+      }
+    },
+    "CH3CO": {
+      "chemical_name": "Acetyl radical",
+      "mechanisms": ["Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 2,
+        "H": 3,
+        "O": 1
+      },
+      "inchi_ffcm2": "InChI=1S/C2H3O/c1-2-3/h1H3",
+      "inchi": "InChI=1S/C2H3O/c1-2-3/h1H3",
+      "rmg_adjacency_list": "CH3CO\nmultiplicity 2\n1 C u0 p0 c0 {2,S} {4,S} {5,S} {6,S}\n2 C u1 p0 c0 {1,S} {3,D}\n3 O u0 p2 c0 {2,D}\n4 H u0 p0 c0 {1,S}\n5 H u0 p0 c0 {1,S}\n6 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["C", "C", "O", "H", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 1.0, 1.0],
+        [0, 0, 1, 0, 1, 0, 0.5, 0.75],
+        [0, 1, 0, 0, 0, 2, 0.25, 0.5],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 0, 0, 1, 1, 2, 3, 4, 5],
+        [1, 3, 4, 5, 0, 2, 1, 0, 0, 0]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [0, 1, 0],
+        [0, 1, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "CH3CO",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L473-L480",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 6, 3, 4, 5]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "CH3CO",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L2008-L2015",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 2, 6, 3, 4, 5]
+      }
+    },
+    "H2CC": {
+      "chemical_name": "Vinylidene",
+      "mechanisms": ["FFCM1_22", "Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 2,
+        "H": 2
+      },
+      "inchi_ffcm2": "InChI=1S/C2H2/c1-2/h1H2",
+      "inchi": "InChI=1S/C2H2/c1-2/h1H2",
+      "rmg_adjacency_list": "H2CC\nmultiplicity 1\n1 C u0 p0 c0 {2,D} {3,S} {4,S}\n2 C u0 p1 c0 {1,D}\n3 H u0 p0 c0 {1,S}\n4 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["C", "C", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 0.75, 1.0],
+        [0, 0, 1, 0, 0, 1, 0.25, 0.5],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 0, 1, 2, 3],
+        [1, 2, 3, 0, 0, 0]
+      ],
+      "edge_attr": [
+        [0, 1, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [0, 1, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "H2CC",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L462-L466",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "H2CC",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L3695-L3699",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [1, 2, 3, 4]
+      }
+    },
+    "CH3O2": {
+      "chemical_name": "Methyldioxy radical",
+      "mechanisms": ["FFCM2_26"],
+      "net_reactive": true,
+      "composition": {
+        "C": 1,
+        "H": 3,
+        "O": 2
+      },
+      "inchi_ffcm2": "InChI=1S/CH3O2/c1-3-2/h1H3",
+      "inchi": "InChI=1S/CH3O2/c1-3-2/h1H3",
+      "rmg_adjacency_list": "CH3O2\nmultiplicity 2\n1 C u0 p0 c0 {3,S} {4,S} {5,S} {6,S}\n2 O u1 p2 c0 {3,S}\n3 O u0 p2 c0 {1,S} {2,S}\n4 H u0 p0 c0 {1,S}\n5 H u0 p0 c0 {1,S}\n6 H u0 p0 c0 {1,S}",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["C", "O", "O", "H", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 1.0, 1.0],
+        [0, 1, 0, 0, 1, 2, 0.25, 0.25],
+        [0, 1, 0, 0, 0, 2, 0.5, 0.5],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 0, 0, 1, 2, 2, 3, 4, 5],
+        [2, 3, 4, 5, 2, 0, 1, 0, 0, 0]
+      ],
+      "edge_attr": [
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "Klippenstein_Glarborg2016",
+        "label": "CH3OO",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/Klippenstein_Glarborg2016/dictionary.txt#L24-L31",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 6, 2, 3, 4, 5]
+      },
+      "rmg_cross_check": {
+        "library": "CurranPentane",
+        "label": "CH3O2",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/CurranPentane/dictionary.txt#L9113-L9120",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [1, 6, 2, 3, 4, 5]
+      }
+    },
+    "PC3H4": {
+      "chemical_name": "Propyne",
+      "mechanisms": ["Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 3,
+        "H": 4
+      },
+      "inchi_ffcm2": "InChI=1S/C3H4/c1-3-2/h1H,2H3",
+      "inchi": "InChI=1S/C3H4/c1-3-2/h1H,2H3",
+      "rmg_adjacency_list": "PC3H4\nmultiplicity 1\n1 C u0 p0 c0 {3,T} {4,S}\n2 C u0 p0 c0 {3,S} {5,S} {6,S} {7,S}\n3 C u0 p0 c0 {1,T} {2,S}\n4 H u0 p0 c0 {1,S}\n5 H u0 p0 c0 {2,S}\n6 H u0 p0 c0 {2,S}\n7 H u0 p0 c0 {2,S}",
+      "spin_multiplicity": 1,
+      "spin_one_hot": [1, 0, 0],
+      "symbols": ["C", "C", "C", "H", "H", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 0.5, 1.0],
+        [0, 0, 1, 0, 0, 0, 1.0, 1.0],
+        [0, 0, 1, 0, 0, 0, 0.5, 1.0],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 1, 1, 1, 1, 2, 2, 3, 4, 5, 6],
+        [2, 3, 2, 4, 5, 6, 0, 1, 0, 1, 1, 1]
+      ],
+      "edge_attr": [
+        [0, 0, 1],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [0, 0, 1],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "C3",
+        "label": "C3H4p",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/C3/dictionary.txt#L449-L456",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [6, 2, 1, 7, 3, 4, 5]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "pC3H4",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L4264-L4271",
+        "multiplicity_source": "RMG default",
+        "original_atom_numbers_by_node_id": [3, 1, 2, 7, 4, 5, 6]
+      }
+    },
+    "C3H3": {
+      "chemical_name": "Propargyl radical",
+      "mechanisms": ["Ethylene_30"],
+      "net_reactive": true,
+      "composition": {
+        "C": 3,
+        "H": 3
+      },
+      "inchi_ffcm2": "InChI=1S/C3H3/c1-3-2/h1H,2H2",
+      "inchi": "InChI=1S/C3H3/c1-3-2/h1H,2H2",
+      "rmg_adjacency_list": "C3H3\nmultiplicity 2\n1 C u0 p0 c0 {3,T} {4,S}\n2 C u1 p0 c0 {3,S} {5,S} {6,S}\n3 C u0 p0 c0 {1,T} {2,S}\n4 H u0 p0 c0 {1,S}\n5 H u0 p0 c0 {2,S}\n6 H u0 p0 c0 {2,S}",
+      "spin_multiplicity": 2,
+      "spin_one_hot": [0, 1, 0],
+      "symbols": ["C", "C", "C", "H", "H", "H"],
+      "X": [
+        [0, 0, 1, 0, 0, 0, 0.5, 1.0],
+        [0, 0, 1, 0, 1, 0, 0.75, 0.75],
+        [0, 0, 1, 0, 0, 0, 0.5, 1.0],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25],
+        [1, 0, 0, 0, 0, 0, 0.25, 0.25]
+      ],
+      "edge_index": [
+        [0, 0, 1, 1, 1, 2, 2, 3, 4, 5],
+        [2, 3, 2, 4, 5, 0, 1, 0, 1, 1]
+      ],
+      "edge_attr": [
+        [0, 0, 1],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [0, 0, 1],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0],
+        [1, 0, 0]
+      ],
+      "rmg_source": {
+        "library": "C3",
+        "label": "C3H3",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/C3/dictionary.txt#L1-L8",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [5, 2, 1, 6, 3, 4]
+      },
+      "rmg_cross_check": {
+        "library": "JetSurF2.0",
+        "label": "C3H3",
+        "url": "https://github.com/ReactionMechanismGenerator/RMG-database/blob/2cb99fa455b0cd65663bb85e84ecde81b38bf1bd/input/kinetics/libraries/JetSurF2.0/dictionary.txt#L2835-L2842",
+        "multiplicity_source": "explicit",
+        "original_atom_numbers_by_node_id": [3, 1, 2, 6, 4, 5]
+      }
+    }
+  }
+}

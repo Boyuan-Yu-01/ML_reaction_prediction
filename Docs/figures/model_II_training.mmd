@@ -1,0 +1,28 @@
+flowchart TD
+    A["Training species pool<br/>26 species"]
+    A --> B["Enumerate balanced equations<br/>4,312 candidates"]
+
+    B --> C["Precompute atom mappings"]
+    C --> D["Extract directional edit features<br/>[25] per orientation"]
+    D --> E["Cache reaction features"]
+
+    B --> F["Match training mechanisms"]
+    F --> G["169 positive equations"]
+    F --> H["4,143 unlabeled equations"]
+
+    G --> I["Model II"]
+    H --> I
+    E --> I
+
+    I --> J["Reaction scores"]
+    J --> K["Pairwise ranking loss"]
+    K --> L["Backpropagation"]
+    L --> M["Update GNN and MLP parameters"]
+    M --> I
+
+    style C fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    style D fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    style E fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    style I fill:#dbeafe,stroke:#2563eb,color:#172554
+    style G fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style H fill:#fef3c7,stroke:#d97706,color:#78350f

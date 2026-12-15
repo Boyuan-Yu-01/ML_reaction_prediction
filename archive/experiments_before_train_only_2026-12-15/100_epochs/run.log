@@ -1,0 +1,19 @@
+Mapping 9,080 equations on 1 rank(s)
+Five-fold validation up to 100 epochs, seed 42
+[Boyuans-MacBook-Air.local rank 0] Model I, fold 1
+[Boyuans-MacBook-Air.local rank 0] Model II, fold 1
+[Boyuans-MacBook-Air.local rank 0] Model I, fold 2
+[Boyuans-MacBook-Air.local rank 0] Model II, fold 2
+[Boyuans-MacBook-Air.local rank 0] Model I, fold 3
+[Boyuans-MacBook-Air.local rank 0] Model II, fold 3
+[Boyuans-MacBook-Air.local rank 0] Model I, fold 4
+[Boyuans-MacBook-Air.local rank 0] Model II, fold 4
+[Boyuans-MacBook-Air.local rank 0] Model I, fold 5
+[Boyuans-MacBook-Air.local rank 0] Model II, fold 5
+model_I: Refit for 100 epochs. Mean validation AP 0.509225. Final training loss 0.096425.
+model_II: Refit for 100 epochs. Mean validation AP 0.545093. Final training loss 0.086991.
+Evaluating outputs
+Model I full: Recall@217 = 92/217, AP = 0.4024
+Model I unseen: Recall@85 = 13/85, AP = 0.1420
+Model II full: Recall@217 = 87/217, AP = 0.4027
+Model II unseen: Recall@85 = 13/85, AP = 0.1597

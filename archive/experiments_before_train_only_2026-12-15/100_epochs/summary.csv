@@ -1,0 +1,3 @@
+results_folder,model,budget,refit_epochs,full_hits_at_100,unseen_hits_in_full_top_100,discovery_hits_at_100,discovery_average_precision
+outputs,I,100,100,42,10,15,0.14203787969518183
+outputs,II,100,100,42,11,15,0.15967371307933287

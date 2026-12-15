@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="374" viewBox="0 0 820 374" role="img" aria-labelledby="heading description" font-family="Arial, Helvetica, sans-serif">
+<title id="heading">Model II · Four choices for hydrogen abstraction</title>
+<desc id="description">The four equivalent methane H atoms are indexed 1 through 4. Removing any one of them gives the same products, a methyl radical and water.</desc>
+<rect x="1" y="1" width="818" height="372" rx="14" fill="#FFFFFF" stroke="#DBE3EB" stroke-width="1.5"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 63H796" stroke="#DBE3EB" fill="none" stroke-width="1.2"/>
+<path d="M410 131 L410 149.5" stroke="#657F96" stroke-width="1.8"/>
+<path d="M122 149.5 L698 149.5" stroke="#657F96" stroke-width="1.8"/>
+<path d="M122 149.5 L122 160" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="122,166 126.7,157 117.3,157" fill="#657F96"/>
+<path d="M314 149.5 L314 160" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="314,166 318.7,157 309.3,157" fill="#657F96"/>
+<path d="M506 149.5 L506 160" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="506,166 510.7,157 501.3,157" fill="#657F96"/>
+<path d="M698 149.5 L698 160" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="698,166 702.7,157 693.3,157" fill="#657F96"/>
+<path d="M122 216 L122 234" stroke="#657F96" stroke-width="1.8"/>
+<path d="M314 216 L314 234" stroke="#657F96" stroke-width="1.8"/>
+<path d="M506 216 L506 234" stroke="#657F96" stroke-width="1.8"/>
+<path d="M698 216 L698 234" stroke="#657F96" stroke-width="1.8"/>
+<path d="M122 234 L698 234" stroke="#657F96" stroke-width="1.8"/>
+<path d="M410 234 L410 244" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="410,250 414.7,241 405.3,241" fill="#657F96"/>
+<path d="M410 296 L410 311" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="410,317 414.7,308 405.3,308" fill="#657F96"/>
+</g>
+<rect x="24" y="17" width="124" height="31" rx="7" fill="#FFEFDA" stroke="none" stroke-width="1.4"/>
+<text x="86" y="36.76" text-anchor="middle" font-size="14" font-weight="700" fill="#8E4009">MODEL II   /   03</text>
+<text x="166" y="39.480000000000004" text-anchor="start" font-size="22" font-weight="700" fill="#152E46">Four choices for hydrogen abstraction</text>
+<rect x="250.0" y="83" width="320" height="48" rx="10" fill="#EAF3FE" stroke="#7AA7D7" stroke-width="1.4"/>
+<text x="410" y="114.14" text-anchor="middle" font-size="21" font-weight="700" fill="#153F72">CH<tspan dx="0" dy="4.4" font-size="15">4</tspan><tspan dx="5.9" dy="-4.4" font-size="21">+ OH</tspan></text>
+<rect x="36.0" y="168" width="172" height="48" rx="10" fill="#FFF0DF" stroke="#E4A066" stroke-width="1.4"/>
+<text x="122" y="197.78" text-anchor="middle" font-size="17" font-weight="700" fill="#863C0A">Abstract H #1</text>
+<rect x="228.0" y="168" width="172" height="48" rx="10" fill="#FFF0DF" stroke="#E4A066" stroke-width="1.4"/>
+<text x="314" y="197.78" text-anchor="middle" font-size="17" font-weight="700" fill="#863C0A">Abstract H #2</text>
+<rect x="420.0" y="168" width="172" height="48" rx="10" fill="#FFF0DF" stroke="#E4A066" stroke-width="1.4"/>
+<text x="506" y="197.78" text-anchor="middle" font-size="17" font-weight="700" fill="#863C0A">Abstract H #3</text>
+<rect x="612.0" y="168" width="172" height="48" rx="10" fill="#FFF0DF" stroke="#E4A066" stroke-width="1.4"/>
+<text x="698" y="197.78" text-anchor="middle" font-size="17" font-weight="700" fill="#863C0A">Abstract H #4</text>
+<rect x="250.0" y="252" width="320" height="44" rx="10" fill="#E5F6EF" stroke="#74BAA3" stroke-width="1.4"/>
+<text x="410" y="280.8" text-anchor="middle" font-size="20" font-weight="700" fill="#115641">CH<tspan dx="0" dy="4.2" font-size="14">3</tspan><tspan dx="5.6" dy="-4.2" font-size="20">+ H</tspan><tspan dx="0" dy="4.2" font-size="14">2</tspan><tspan dx="0" dy="-4.2" font-size="20">O</tspan></text>
+<rect x="190.0" y="319" width="440" height="38" rx="10" fill="#173F5C" stroke="#173F5C" stroke-width="1.4"/>
+<text x="410" y="343.78" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">4 equivalent choices   ·   1 reaction channel</text>
+</svg>

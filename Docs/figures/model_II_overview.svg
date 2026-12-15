@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="597" viewBox="0 0 820 597" role="img" aria-labelledby="heading description" font-family="Arial, Helvetica, sans-serif">
+<title id="heading">Model II · Scoring with mapped bond changes</title>
+<desc id="description">For the methane and OH reaction, two 33-value side embeddings and a directional 25-value edit vector form each of the two MLP inputs.</desc>
+<rect x="1" y="1" width="818" height="595" rx="14" fill="#FFFFFF" stroke="#DBE3EB" stroke-width="1.5"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 63H796" stroke="#DBE3EB" fill="none" stroke-width="1.2"/>
+<path d="M410 148 L410 167" stroke="#657F96" stroke-width="1.8"/>
+<path d="M153 167 L667 167" stroke="#657F96" stroke-width="1.8"/>
+<path d="M153 167 L153 178" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="153,184 157.7,175 148.3,175" fill="#657F96"/>
+<path d="M410 167 L410 178" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="410,184 414.7,175 405.3,175" fill="#657F96"/>
+<path d="M667 167 L667 178" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="667,184 671.7,175 662.3,175" fill="#657F96"/>
+<path d="M153 251 L153 271" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="153,277 157.7,268 148.3,268" fill="#657F96"/>
+<path d="M410 251 L410 271" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="410,277 414.7,268 405.3,268" fill="#657F96"/>
+<path d="M667 251 L667 271" stroke="#B85B15" stroke-width="1.8"/>
+<polygon points="667,277 671.7,268 662.3,268" fill="#B85B15"/>
+<path d="M153 343 L153 376" stroke="#657F96" stroke-width="1.8"/>
+<path d="M410 343 L410 376" stroke="#657F96" stroke-width="1.8"/>
+<path d="M667 343 L667 376" stroke="#657F96" stroke-width="1.8"/>
+<path d="M153 376 L667 376" stroke="#657F96" stroke-width="1.8"/>
+<path d="M218 376 L218 401" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="218,407 222.7,398 213.3,398" fill="#657F96"/>
+<path d="M602 376 L602 401" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="602,407 606.7,398 597.3,398" fill="#657F96"/>
+<path d="M218 473 L218 494" stroke="#657F96" stroke-width="1.8"/>
+<path d="M602 473 L602 494" stroke="#657F96" stroke-width="1.8"/>
+<path d="M218 494 L602 494" stroke="#657F96" stroke-width="1.8"/>
+<path d="M410 494 L410 507" stroke="#657F96" stroke-width="1.8"/>
+<polygon points="410,513 414.7,504 405.3,504" fill="#657F96"/>
+</g>
+<rect x="24" y="17" width="124" height="31" rx="7" fill="#FFEFDA" stroke="none" stroke-width="1.4"/>
+<text x="86" y="36.76" text-anchor="middle" font-size="14" font-weight="700" fill="#8E4009">MODEL II   /   01</text>
+<text x="166" y="39.480000000000004" text-anchor="start" font-size="22" font-weight="700" fill="#152E46">Scoring with mapped bond changes</text>
+<rect x="144.0" y="82" width="532" height="66" rx="10" fill="#EAF3FE" stroke="#7AA7D7" stroke-width="1.4"/>
+<text x="410" y="111.48" text-anchor="middle" font-size="22" font-weight="700" fill="#153F72">CH<tspan dx="0" dy="4.6" font-size="16">4</tspan><tspan dx="6.2" dy="-4.6" font-size="22">+ OH → CH</tspan><tspan dx="0" dy="4.6" font-size="16">3</tspan><tspan dx="6.2" dy="-4.6" font-size="22">+ H</tspan><tspan dx="0" dy="4.6" font-size="16">2</tspan><tspan dx="0" dy="-4.6" font-size="22">O</tspan></text>
+<text x="410" y="132.44" text-anchor="middle" font-size="16" font-weight="400" fill="#264E79">Retrieve the molecular graphs from species_dataset</text>
+<rect x="37.0" y="186" width="232" height="65" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="153" y="213.62" text-anchor="middle" font-size="18" font-weight="700" fill="#152E46">Reactants</text>
+<text x="153" y="235.94" text-anchor="middle" font-size="16" font-weight="400" fill="#3F5367">CH<tspan dx="0" dy="3.4" font-size="11">4</tspan><tspan dx="4.5" dy="-3.4" font-size="16">+ OH  ·  shared GNN</tspan></text>
+<rect x="294.0" y="186" width="232" height="65" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="410" y="213.62" text-anchor="middle" font-size="18" font-weight="700" fill="#152E46">Products</text>
+<text x="410" y="235.94" text-anchor="middle" font-size="16" font-weight="400" fill="#3F5367">CH<tspan dx="0" dy="3.4" font-size="11">3</tspan><tspan dx="4.5" dy="-3.4" font-size="16">+ H</tspan><tspan dx="0" dy="3.4" font-size="11">2</tspan><tspan dx="0" dy="-3.4" font-size="16">O  ·  shared GNN</tspan></text>
+<rect x="551.0" y="186" width="232" height="65" rx="10" fill="#FFF0DF" stroke="#E4A066" stroke-width="1.4"/>
+<text x="667" y="213.62" text-anchor="middle" font-size="18" font-weight="700" fill="#863C0A">Map atoms</text>
+<text x="667" y="235.94" text-anchor="middle" font-size="16" font-weight="400" fill="#814316">Minimize bond-order edits</text>
+<rect x="37.0" y="279" width="232" height="64" rx="10" fill="#E5F6EF" stroke="#74BAA3" stroke-width="1.4"/>
+<text x="153" y="306.12" text-anchor="middle" font-size="18" font-weight="700" fill="#115641">Reactant side  [33]</text>
+<text x="153" y="328.44" text-anchor="middle" font-size="16" font-weight="400" fill="#245D4C">Sum embeddings + count</text>
+<rect x="294.0" y="279" width="232" height="64" rx="10" fill="#E5F6EF" stroke="#74BAA3" stroke-width="1.4"/>
+<text x="410" y="306.12" text-anchor="middle" font-size="18" font-weight="700" fill="#115641">Product side  [33]</text>
+<text x="410" y="328.44" text-anchor="middle" font-size="16" font-weight="400" fill="#245D4C">Sum embeddings + count</text>
+<rect x="551.0" y="279" width="232" height="64" rx="10" fill="#FFF0DF" stroke="#E4A066" stroke-width="1.4"/>
+<text x="667" y="306.12" text-anchor="middle" font-size="18" font-weight="700" fill="#863C0A">Edit vector  [25]</text>
+<text x="667" y="328.44" text-anchor="middle" font-size="16" font-weight="400" fill="#814316">24 edit bins + log(1 + m)</text>
+<rect x="302" y="361" width="216" height="29" rx="6" fill="#FFFFFF" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="410" y="381.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">33 + 33 + 25 = 91</text>
+<rect x="36.0" y="409" width="364" height="64" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="218" y="435.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">[ Reactants, products, forward edits ]</text>
+<text x="218" y="458.44" text-anchor="middle" font-size="16" font-weight="400" fill="#3F5367">Shared MLP   ·   91 → 32 → 1</text>
+<rect x="420.0" y="409" width="364" height="64" rx="10" fill="#F5F8FB" stroke="#BCCAD7" stroke-width="1.4"/>
+<text x="602" y="435.78" text-anchor="middle" font-size="17" font-weight="700" fill="#152E46">[ Products, reactants, reverse edits ]</text>
+<text x="602" y="458.44" text-anchor="middle" font-size="16" font-weight="400" fill="#3F5367">Shared MLP   ·   91 → 32 → 1</text>
+<rect x="181.0" y="515" width="458" height="60" rx="10" fill="#173F5C" stroke="#173F5C" stroke-width="1.4"/>
+<text x="410" y="540.46" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">Reaction plausibility score</text>
+<text x="410" y="562.44" text-anchor="middle" font-size="16" font-weight="400" fill="#DEEFFA">Average the two directional scores</text>
+</svg>

@@ -1,0 +1,28 @@
+flowchart TD
+    A["Reactant and product molecular graphs"]
+    A --> B["Expand stoichiometric coefficients"]
+    B --> C1["Reactant bond-order matrix"]
+    B --> C2["Product bond-order matrix"]
+
+    C1 --> D["Element-preserving atom mapping"]
+    C2 --> D
+
+    D --> E["Calculate bond-order change cost"]
+    E --> F["Retain all minimum-cost mappings"]
+    F --> G["Remove duplicate edit patterns"]
+
+    G --> H1["Identify broken and formed bonds"]
+    G --> H2["Identify bond-order increases and decreases"]
+    G --> H3["Count distinct reaction-site choices"]
+
+    H1 --> I["Bond-change vector<br/>[24]"]
+    H2 --> I
+    H3 --> J["Log-transformed site count<br/>[1]"]
+
+    I --> K["Reaction edit vector<br/>[25]"]
+    J --> K
+
+    style D fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    style F fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    style G fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    style K fill:#dcfce7,stroke:#16a34a,color:#14532d
